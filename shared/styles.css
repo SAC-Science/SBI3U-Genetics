@@ -1,0 +1,109 @@
+:root {
+  --red: #E63339;
+  --deep: #A51C30;
+  --ink: #242830;
+  --paper: #FFFFFF;
+  --ground: #F4F5F7;
+  --slate: #426B8A;
+  --muted: #515d6d;
+  --line: #d9dfe6;
+  --night: #15293e;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --display: Georgia, serif;
+  --gap: 1.25rem;
+  --pad: clamp(1rem, 3vw, 2rem);
+  --radius: .9rem;
+  --width: 74rem;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.55 var(--font); overflow-wrap: anywhere }
+h1,h2,h3,p { margin: 0 0 .65rem }
+h1,h2,h3 { line-height: 1.18; letter-spacing: -.025em }
+h1 { font: bold clamp(3rem,6vw,5rem)/1.1 var(--display) }
+h2 { font-size: 1.85rem }
+h3 { font-size: 1.32rem }
+a { color: var(--deep); text-underline-offset: .25em }
+.wrap { width: min(var(--width), 92%); margin: auto }
+.bar,nav,.brand,.filters { display: flex; align-items: center; gap: var(--gap); flex-wrap: wrap }
+.bar { justify-content: space-between; padding-block: .55rem }
+header { background: white; border-top: 4px solid var(--red) }
+.brand { gap: .65rem; font: bold 1.55rem var(--display); letter-spacing: -.04em }
+nav a { padding: .7rem 0; font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent }
+nav a:hover,nav [aria-current] { border-color: var(--red) }
+footer { background: var(--ink); color: white; padding-block: 1rem; font-size: .9rem }
+.hero { background: radial-gradient(ellipse at 80% 50%,#254a63,transparent 52%),var(--night); color: white }
+.hero .wrap { padding-block: clamp(2rem,4vw,3.5rem); position: relative }
+.hero .wrap::after {
+  content: ""; position: absolute; inset: 0 0 0 50%;
+  background: url(helix.svg) center / cover no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 14%, black 88%, transparent);
+}
+.hero h1 { max-width: 49% }
+.hero p { max-width: min(48%,32rem); font-size: 1.16rem; color: #e4ecf6; margin: 0 }
+.eyebrow,.category { text-transform: uppercase; font-size: .78rem; letter-spacing: .1em; font-weight: 700; margin-bottom: .6rem }
+.eyebrow { display: flex; align-items: center; gap: .75rem }
+.eyebrow::before { content: ""; width: 2rem; height: 4px; background: var(--red) }
+.library,.stack { padding-block: 2.25rem 4rem }
+fieldset { margin: 0; padding: 0; min-width: 0; border: none }
+.filters { gap: .6rem; margin: 1.25rem 0 1.6rem }
+.filters span,button,.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 44px; padding: .65rem 1rem; border-radius: .55rem;
+  font: 600 .94rem/1.35 var(--font); cursor: pointer; text-decoration: none;
+}
+.filters svg { width: 1.18rem; height: 1.18rem; fill: none; stroke: currentColor; stroke-width: 1.8 }
+.filters span,.secondary { background: white; border: 1px solid #788493; color: var(--ink) }
+.filters span:hover,.secondary:hover { border-color: var(--deep); color: var(--deep) }
+button,.button,.filters :checked + span { background: var(--deep); border: 1px solid var(--deep); color: white }
+button:not(.secondary):enabled:hover,.button:hover { background: #841426 }
+:disabled { cursor: not-allowed; opacity: .72 }
+.sr,.skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.skip:focus { position: absolute; background: white; padding: 1rem; top: .5rem; left: .5rem }
+:focus-visible,.filters :focus-visible + span { outline: 3px solid #12599d; outline-offset: 3px; box-shadow: 0 0 0 3px white }
+.cards,.split,.stack { display: grid; gap: var(--gap) }
+.cards { grid-template-columns: repeat(3,minmax(0,1fr)) }
+fieldset:has([value="1"]:checked) article:not([data-type="1"]),
+fieldset:has([value="2"]:checked) article:not([data-type="2"]),
+fieldset:has([value="3"]:checked) article:not([data-type="3"]) { display: none }
+.panel { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--pad); min-width: 0 }
+.cards article { display: flex; flex-direction: column; padding: 0; overflow: hidden }
+.art { background: var(--tint); display: grid; place-items: center; padding: .65rem; color: #275377 }
+.art svg { width: min(100%,15rem); font: bold 21px var(--display); text-anchor: middle; fill: currentColor }
+.art text[fill] { fill: white }
+.copy { padding: 1.35rem; display: flex; flex-direction: column; align-items: start; flex: 1 }
+.category { color: var(--slate); font-size: .72rem }
+.copy p { color: var(--muted); margin-bottom: 1rem }
+.status { margin-top: auto; background: var(--ground); color: var(--muted); font-weight: 600; font-size: .84rem; border-radius: 2rem; padding: .3rem .78rem }
+/* Activity components */
+.split { grid-template-columns: 2fr 1fr }
+.split > * { min-width: 0 }
+.objectives,.info,.investigation,.warning { border-inline-start: 5px solid var(--slate) }
+.investigation { border-color: var(--deep) }
+.info,.warning { padding: 1rem; background: #edf6fc; margin-block: 1rem }
+.warning { border-color: #905400; background: #fff4dc }
+.visual { margin: 0; padding: var(--pad); background: var(--ground); border-radius: var(--radius); display: grid; place-items: center; min-height: 14rem }
+.visual :is(img,svg,canvas) { max-width: 100%; height: auto }
+.controls label { display: block; font-weight: 600; margin-bottom: 1rem }
+.controls :is(input,select,textarea) { display: block; width: 100%; font: inherit; font-weight: 400; min-height: 44px; border: 1px solid var(--muted); padding: .5rem; border-radius: .4rem; accent-color: var(--deep); margin: .3rem 0 }
+.controls input[type=range] { padding: 0 }
+.scroll { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+th,td,caption { padding: .75rem; text-align: left; border-bottom: 1px solid var(--line) }
+th { background: var(--ground) }
+@media(max-width: 62rem) {
+  .cards { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .filters { display: grid; grid-template-columns: 1fr 1fr }
+  .filters span { width: 100% }
+}
+@media(max-width: 44rem) {
+  .cards,.split,.filters { grid-template-columns: 1fr }
+  .bar { gap: .5rem }
+  .hero .wrap { padding-bottom: 9rem }
+  .hero .wrap::after { inset: auto 0 0; height: 9rem; background-size: contain }
+  .hero h1,.hero p { max-width: 100% }
+  .brand img { width: 52px; height: 52px }
+}
+@supports not selector(:has(*)) { .filters { display: none } }
+@media(forced-colors: active) {
+  .filters :checked + span { border: 3px solid Highlight; text-decoration: underline }
+}
