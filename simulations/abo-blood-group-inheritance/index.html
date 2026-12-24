@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABO Blood Group Inheritance | SAC Science</title>
+  <link rel="stylesheet" href="../../shared/styles.css">
+  <link rel="stylesheet" href="simulation.css">
+  <script defer src="model.js"></script>
+  <script defer src="simulation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <div class="brand"><img src="../../assets/branding/sac-crest.jpg" alt="St. Andrew’s College" width="68" height="68">SAC Science</div>
+  <nav aria-label="Main"><a href="../../index.html#library">Resource library</a><a href="#records">Trial log</a></nav>
+</div></header>
+<main id="main">
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">SBI3U / Genetics</div>
+    <h1>ABO Blood Group <span>Inheritance</span></h1>
+    <p>What can a blood type tell us about inheritance and identity?</p>
+  </div></div>
+  <noscript>Enable JavaScript to use this simulation.</noscript>
+  <div class="wrap stack">
+    <details class="panel objectives">
+      <summary>Learning objectives and model assumptions</summary>
+      <p>Predict blood types, compare probabilities with observations and decide what blood evidence can establish.</p>
+      <p>In this model of the ABO blood group system, three alleles occur in the population. An individual normally carries two copies of the gene, one inherited from each parent. The combination is the genotype. The observable blood type is the phenotype.</p>
+      <p>Iᴬ and Iᴮ are codominant. Both are expressed together, and each is dominant over i. In this model, ii produces Type O. During segregation each copy is equally likely to enter a gamete. Fertilizations are independent and survival is equal.</p>
+      <p>This simplified model covers only ABO. Use fictional examples only. Do not enter personal or family information. This activity cannot determine real parentage or identity.</p>
+    </details>
+    <fieldset class="filters"><legend>Learning mode</legend>
+      <label><input class="sr" type="radio" name="mode" value="explore" checked><span>Explore</span></label>
+      <label><input class="sr" type="radio" name="mode" value="guided"><span>Guided Investigation</span></label>
+      <label><input class="sr" type="radio" name="mode" value="forensic"><span>Forensic Investigation</span></label>
+    </fieldset>
+    <div class="legend">
+      <strong>Red blood cells</strong>
+      <span><b class="triangle">▲</b> A antigen</span>
+      <span><b class="block">■</b> B antigen</span>
+      <small>A and B antigens are carbohydrate structures on the surface of red blood cells. These diagrams show only those two antigens.</small>
+    </div>
+    <section class="panel investigation controls" id="guide" hidden>
+      <h2>Guided investigation</h2>
+      <label>Activity<select id="activity"></select></label>
+      <p id="prompt"></p>
+    </section>
+    <section class="panel controls" id="lab">
+      <h2>Parental genotypes</h2>
+      <p>Choose two genotypes. Each parent contributes one allele per offspring.</p>
+      <div class="parents">
+        <div><label>Parent A<select id="a"></select></label><div id="pa"></div></div>
+        <strong aria-hidden="true">×</strong>
+        <div><label>Parent B<select id="b"></select></label><div id="pb"></div></div>
+      </div>
+      <div id="gate" hidden>
+        <label>Your prediction and reasoning<textarea id="prediction" rows="2" required></textarea></label>
+        <button id="reveal">Reveal predictions</button>
+      </div>
+      <div id="square"></div>
+      <div class="actions">
+        <label>Offspring per trial<select id="size"></select></label>
+        <button id="run">Run trial</button>
+        <button id="save" class="secondary">Record trial</button>
+        <button id="reset" class="secondary">Reset results</button>
+      </div>
+      <p id="message" role="status"></p>
+      <small>Record before repeating to keep a trial. Reset clears only the current result.</small>
+    </section>
+    <section class="panel" id="results"></section>
+    <section class="panel controls investigation" id="analysis" hidden>
+      <h2>Analyse your evidence</h2>
+      <label><span id="question"></span><textarea id="notes" rows="4"></textarea></label>
+    </section>
+    <section id="reasoning" class="panel controls" hidden></section>
+    <section class="panel controls" id="forensic" hidden>
+      <div class="bar">
+        <div><div class="category">Virtual laboratory · Fictional case</div>
+          <h2>The Genetic Evidence</h2>
+          <strong id="caseId" role="status"></strong>
+        </div>
+        <button class="secondary" id="restart">Generate New Case</button>
+      </div>
+      <p>Investigators recovered blood from a broken window at a research laboratory. Compare this single-source sample with four fictional suspects. Who can you exclude as the blood source?</p>
+      <details><summary>How to interpret the tray</summary>
+        <p>Antibodies in anti-A bind to A antigens. Anti-B binds to B antigens. Matching antibodies can link red blood cells into clusters. This is agglutination, a positive reaction. Separate cells indicate a negative reaction.</p>
+        <p>Type O cells lack A and B antigens but carry other surface antigens. Only A and B are tested here.</p>
+      </details>
+      <h3>1. Observe and identify</h3>
+      <label>Unknown sample<select id="sample"></select></label>
+      <p>Apply both reagents. Record what you see in each well and predict the blood type. Submit to compare your observations with the verified results.</p>
+      <div class="tray" id="tray"></div>
+      <div class="actions">
+        <label>Predicted blood type<select id="guess"></select></label>
+        <button id="identify">Submit observations</button>
+        <button class="secondary" id="retry">Reset sample</button>
+      </div>
+      <div id="feedback" role="status"></div>
+      <h3>2. Review the evidence</h3>
+      <div id="observations"></div>
+      <p id="progress"></p>
+      <form id="conclusion" hidden>
+        <h3>3. Evaluate each suspect</h3>
+        <p>Compare each verified reaction pair with the window sample. The unrelated practice sample is optional.</p>
+        <div id="decisions"></div>
+        <button>Check exclusions</button>
+        <p id="verdict" role="status"></p>
+      </form>
+      <section id="report" hidden>
+        <h3>4. Investigation report</h3>
+        <p>Use only fictional case details. Your teacher will review your writing. Print or save before leaving this page.</p>
+        <label>Claim<small>Which suspects can you exclude, and which cannot be excluded?</small><textarea id="claim" rows="3"></textarea></label>
+        <label>Evidence<small>Which specific reaction patterns support your claim?</small><textarea id="evidence" rows="4"></textarea></label>
+        <label>Reasoning<small>How do antigen–antibody interactions explain the observations and support your conclusions?</small><textarea id="rationale" rows="4"></textarea></label>
+        <label>Limitations and Further Investigation<small>Why is ABO evidence insufficient to establish guilt? What additional evidence should investigators collect?</small><textarea id="limits" rows="4"></textarea></label>
+        <button id="printReport">Print / Save Investigation Report</button>
+      </section>
+    </section>
+    <section class="panel" id="records">
+      <h2>Trial log</h2>
+      <p>Inheritance trials share this log. Forensic observations stay in the virtual laboratory. Reloading or leaving may erase your work. Export trials and copy your notes before leaving. Do not enter personal information.</p>
+      <div class="actions">
+        <button id="download">Export CSV</button>
+        <button id="clear" class="secondary">Clear recorded trials</button>
+      </div>
+      <div id="log"></div>
+    </section>
+    <details class="panel"><summary>Application and extension</summary>
+      <p>Can two different crosses produce exactly the same blood type frequencies? Compare the offspring genotypes and explain what blood typing leaves unknown.</p>
+    </details>
+  </div>
+</main>
+<footer><div class="wrap bar"><strong>SAC Science</strong> St. Andrew’s College · Science Department</div></footer>
+</body></html>
