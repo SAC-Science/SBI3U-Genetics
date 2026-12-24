@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Non-Mendelian Inheritance: Beyond Complete Dominance | SAC Science</title>
+  <link rel="stylesheet" href="../../shared/styles.css">
+  <link rel="stylesheet" href="simulation.css">
+  <script defer src="model.js"></script>
+  <script defer src="simulation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <div class="brand"><img src="../../assets/branding/sac-crest.jpg" alt="St. Andrew’s College" width="68" height="68">SAC Science</div>
+  <nav aria-label="Main"><a href="../../index.html#library">Resource library</a><a href="#records">Trial log</a></nav>
+</div></header>
+<main id="main">
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">SBI3U / Genetics</div>
+    <h1>Non-Mendelian Inheritance: <span>Beyond Complete Dominance</span></h1>
+    <p>How do interactions between alleles influence the expression of inherited characteristics?</p>
+  </div></div>
+  <noscript>Enable JavaScript to use this simulation.</noscript>
+  <div class="wrap stack">
+    <details class="panel objectives">
+      <summary>Learning objectives and model assumptions</summary>
+      <p>Predict how alleles segregate, build a Punnett square and use experimental frequencies to compare explanations of a phenotype.</p>
+      <p>A genotype is an allele combination. A phenotype is an observable characteristic. A heterozygote carries two different alleles. A homozygote carries two copies of the same allele. Each parent contributes one randomly selected copy through a gamete. Fertilizations are independent. All offspring have equal survival in this model.</p>
+      <p>The symbols Cᴿ and Cᵂ represent red and white alleles in separate teaching examples. We assume a single gene, two alleles, no mutation and no environmental effects. Actual cattle coat colour is more complex than this model.</p>
+      <p>Use Explore for instant results or Guided Investigation to predict first. Comparison uses a common conceptual cross.</p>
+    </details>
+    <div class="choices">
+      <fieldset class="filters" id="patterns"><legend>Inheritance pattern</legend>
+        <label><input class="sr" type="radio" name="cross" value="flower" checked><span>Incomplete Dominance</span></label>
+        <label><input class="sr" type="radio" name="cross" value="coat"><span>Codominance</span></label>
+      </fieldset>
+      <fieldset class="filters"><legend>Learning mode</legend>
+        <label><input class="sr" type="radio" name="mode" value="explore" checked><span>Explore</span></label>
+        <label><input class="sr" type="radio" name="mode" value="guided"><span>Guided Investigation</span></label>
+        <label><input class="sr" type="radio" name="mode" value="compare"><span>Comparison</span></label>
+      </fieldset>
+    </div>
+    <section class="panel investigation controls" id="guide" hidden>
+      <h2>Guided investigation</h2>
+      <label>Activity<select id="activity"></select></label>
+      <p id="prompt"></p>
+    </section>
+    <section class="panel controls" id="lab">
+      <h2 id="context">Parents</h2>
+      <p id="key"></p>
+      <div class="parents">
+        <div><label>Parent A<select id="a"></select></label><div id="pa"></div></div>
+        <strong aria-hidden="true">×</strong>
+        <div><label>Parent B<select id="b"></select></label><div id="pb"></div></div>
+      </div>
+      <div id="gate" hidden>
+        <label>Your prediction and reasoning<textarea id="prediction" rows="2" required></textarea></label>
+        <button id="reveal">Reveal predictions</button>
+      </div>
+      <div id="square"></div>
+      <div class="actions">
+        <label>Offspring per trial<select id="size"></select></label>
+        <button id="run">Run trial</button>
+        <button id="save" class="secondary">Record trial</button>
+        <button id="reset" class="secondary">Reset results</button>
+      </div>
+      <p id="message" role="status"></p>
+      <small>Record before repeating to keep a trial. Reset clears only the current result.</small>
+    </section>
+    <section class="panel" id="results"></section>
+    <section class="panel controls investigation" id="analysis" hidden>
+      <h2>Analyse your evidence</h2>
+      <label><span id="question"></span><textarea id="notes" rows="4"></textarea></label>
+    </section>
+    <section id="compare" class="panel controls" hidden>
+      <h2>One cross, three interpretations</h2>
+      <p>Conceptual model · The same two allele symbols and the same segregation rules apply in every column. The illustrations show alternative ways a trait could appear. These are separate examples, not crosses between species.</p>
+      <div class="parents"><label>Parent A<select id="left"></select></label><strong>×</strong><label>Parent B<select id="right"></select></label></div>
+      <div id="compareGate" hidden>
+        <label>Predict which ratios will change and explain why.<textarea id="comparePrediction" required></textarea></label>
+        <button id="showComparison">Check prediction against models</button>
+      </div>
+      <div id="models" aria-live="polite"></div>
+      <label>Which outcomes share a phenotype? Explain what stays constant during segregation and what changes in the heterozygote.<textarea rows="3"></textarea></label>
+    </section>
+    <section id="cases" class="panel controls" hidden>
+      <h2>Fictional breeding records</h2>
+      <p>In each species, true-breeding red and white lines produced heterozygotes. Two heterozygotes then produced the offspring below. Predict which models could fit the counts before inspecting the individuals.</p>
+      <form id="caseForm"></form>
+      <p id="caseFeedback" role="status"></p>
+    </section>
+    <section id="claims" class="panel controls" hidden>
+      <h2>Evaluate the claims</h2>
+      <p>Use a cross, a phenotype description or your recorded observations to justify each decision. Rewrite any unsupported claim.</p>
+      <form id="claimForm"></form>
+      <p id="claimFeedback" role="status"></p>
+    </section>
+    <section class="panel" id="records">
+      <h2>Trial log</h2>
+      <p>All modes and crosses share this log. Reloading or leaving may erase your work. Export trials and copy your notes before leaving. Do not enter personal information.</p>
+      <div class="actions">
+        <button id="download">Export CSV</button>
+        <button id="clear" class="secondary">Clear recorded trials</button>
+      </div>
+      <div id="log"></div>
+    </section>
+    <details class="panel"><summary>Application and extension</summary>
+      <p>If you knew only the counts of three phenotypes, what additional observations would you request? Design a cross to test your explanation.</p>
+    </details>
+  </div>
+</main>
+<footer><div class="wrap bar"><strong>SAC Science</strong> St. Andrew’s College · Science Department</div></footer>
+</body></html>
