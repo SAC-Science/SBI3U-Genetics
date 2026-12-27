@@ -68,6 +68,10 @@ Each case has a random 96-bit identifier for matching a report to a session. It 
 
 **Reset sample** repeats the same specimen and clears its observations. Repeating a required sample locks the evaluation and report until resubmission. **Generate New Case** asks for confirmation if work would be lost. It replaces the case and clears all forensic observations, decisions, feedback and report text. Neither action clears inheritance trials or Guided Investigation work. The trial CSV excludes forensic records. All session work is in memory. Save your report before leaving, reloading or changing cases.
 
+## Lab — All About Blood
+
+[Virtual Blood Typing](../../pre-labs/virtual-blood-typing/index.html) is a standalone pre-lab. It reuses model.js and wells.js. See the [pre-lab guide](../../pre-labs/README.md) for ABO/Rh assumptions and instructions. The forensic tray remains ABO-only.
+
 ## Technical implementation
 
 Open index.html directly in a modern browser with JavaScript enabled. Keep the repository folders together for the relative crest and stylesheet paths. Static HTML, CSS, inline SVGs and deferred classic scripts require no build, server, account, network service or external library.
@@ -80,6 +84,8 @@ Open index.html directly in a modern browser with JavaScript enabled. Keep the r
 - **README.md** documents classroom use and quality assurance.
 
 ## Verification
+
+The additional model tests cover eight antigen patterns, ABO antibodies and genotype sets, 64 donor–recipient combinations and sample selection. Local Chrome checks covered all eight simulated reactions across two sets, retries, retention, reset and PDF generation.
 
 From the repository root, run the following with an existing Node.js installation.
 

@@ -128,3 +128,26 @@ const trials=Array.from({length:100},()=>m.phenotypes(m.sample(m.cross(Ai,Bi),10
 assert(new Set(trials.map(t=>t.A)).size>1);
 for (const group of m.groups) assert(Math.abs(trials.reduce((n,t)=>n+t[group],0)/100000-.25)<.01);
 console.log("Passed 36 crosses,",runs,"samples, six benchmarks, grading, normalization, 64 parentage scenarios, eight reactions, 100 cases and 100 repeated trials.");
+const typingCases=[
+  ["O-","",["Anti-A","Anti-B"],[ii],["O-"]],
+  ["O+","D",["Anti-A","Anti-B"],[ii],["O-","O+"]],
+  ["A-","A",["Anti-B"],[AA,Ai],["A-","O-"]],
+  ["A+","AD",["Anti-B"],[AA,Ai],["A-","A+","O-","O+"]],
+  ["B-","B",["Anti-A"],[BB,Bi],["B-","O-"]],
+  ["B+","BD",["Anti-A"],[BB,Bi],["B-","B+","O-","O+"]],
+  ["AB-","AB",[],[AB],["O-","A-","B-","AB-"]],
+  ["AB+","ABD",[],[AB],["O-","A-","B-","AB-","O+","A+","B+","AB+"]]
+];
+for (const [type,pattern,antibodies,genotypes,donors] of typingCases) {
+  const result=m.profile(type);
+  assert.equal(result.antigens.join(""),pattern);
+  assert.deepEqual(result.antibodies,antibodies);
+  assert.deepEqual(result.genotypes,genotypes);
+  assert.deepEqual(result.donors.sort(),donors.sort());
+}
+for(let i=0;i<8;i++){
+  const set=m.typingSet(()=>i/8);
+  assert.equal(set[0],m.bloodTypes[i]);
+  assert.equal(new Set(set).size,4);
+}
+console.log("Passed eight ABO/Rh patterns, antibodies, genotypes, 64 red cell pairings and sample selection.");

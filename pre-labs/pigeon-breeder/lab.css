@@ -1,0 +1,11 @@
+#cards details { border-top:1px solid var(--line); padding:1rem 0 }
+#cards summary { font-size:1.08rem; color:var(--deep); font-weight:700; cursor:pointer }
+.diagrams { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:1rem; margin:1rem 0 }
+.diagrams figure { background:#f0f5f9; border-radius:var(--radius); padding:.8rem; text-align:center; margin:0 }
+.diagrams svg { width:100%; max-width:14rem; display:block; margin:auto }
+.diagrams figcaption { font-weight:600 }
+#quiz output { display:block; margin-bottom:1rem; color:#274863 }
+#quiz label { margin-bottom:.25rem }
+#quizStatus { font-weight:700 }
+#reference th { text-align:left }
+#patterns table { min-width:34rem }

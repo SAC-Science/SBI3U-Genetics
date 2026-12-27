@@ -119,6 +119,26 @@ const ABO = (() => {
   }
 
 
-  return {genes,groups,sizes,trait,normalize,gametes,cross,phenotypes,sample,grade,possibleParents,compatible,reacts,makeCase,freshSample,submitSample,evaluate};
+  const bloodTypes=groups.flatMap(group=>[group+"+",group+"-"]);
+  function markers(type) {
+    if (!bloodTypes.includes(type)) throw RangeError("Invalid ABO/Rh type");
+    const abo=type.slice(0,-1);
+    const antigens=["A","B"].filter(a=>reacts(abo,a));
+    if (type.endsWith("+")) antigens.push("D");
+    return antigens;
+  }
+  // Simplified donor red cell rule. Anti-D is not a naturally occurring ABO antibody.
+  function profile(type) {
+    const antigens=markers(type);
+    const antibodies=["A","B"].filter(a=>!antigens.includes(a)).map(a=>"Anti-"+a);
+    const donors=bloodTypes.filter(d=>markers(d).every(a=>antigens.includes(a)));
+    const genotypes=genes.filter(g=>trait(g)===type.slice(0,-1));
+    return {type,antigens,antibodies,donors,genotypes};
+  }
+  function typingSet(random=Math.random) {
+    const pool=bloodTypes.slice();
+    return Array.from({length:4},()=>pool.splice(Math.floor(random()*pool.length),1)[0]);
+  }
+  return {bloodTypes,profile,typingSet,genes,groups,sizes,trait,normalize,gametes,cross,phenotypes,sample,grade,possibleParents,compatible,reacts,makeCase,freshSample,submitSample,evaluate};
 })();
 if (typeof module !== "undefined") module.exports = ABO;

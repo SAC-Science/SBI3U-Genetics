@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Blood Typing | SAC Science</title>
+  <link rel="stylesheet" href="../../shared/styles.css">
+  <link rel="stylesheet" href="../../simulations/abo-blood-group-inheritance/simulation.css">
+  <script defer src="../../simulations/abo-blood-group-inheritance/model.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="../../simulations/abo-blood-group-inheritance/wells.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <div class="brand"><img src="../../assets/branding/sac-crest.jpg" alt="St. Andrew’s College" width="68" height="68">SAC Science</div>
+  <nav aria-label="Main"><a href="../../index.html#library">Resource library</a><a href="#typing">Testing tray</a></nav>
+</div></header>
+<main id="main">
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">SBI3U / Genetics</div>
+    <h1>Virtual Blood Typing</h1>
+    <p>Lab — All About Blood</p>
+  </div></div>
+  <noscript>Enable JavaScript to use this simulation.</noscript>
+  <div class="wrap stack">
+    <section class="panel controls" id="typing">
+      <h2>Testing tray</h2>
+      <p id="progress" role="status"></p>
+      <p>Test each fictional sample. Apply one antiserum per well, record the pattern and infer the blood type. Save your report before leaving this page.</p>
+      <details><summary>How do the tests and donor choices work?</summary>
+        <p>A and B antigens are carbohydrate structures on red blood cell membrane glycoproteins and glycolipids. Rh(D) is a membrane protein. Antibodies in a matching antiserum can link cells into visible clusters. This is agglutination. A positive anti-Rh (anti-D) reaction indicates D is present.</p>
+        <p>Type O cells lack A and B antigens. In this model, plasma contains antibodies against the missing ABO antigens. Type AB lacks anti-A and anti-B but can have other antibodies. Rh-negative people do not naturally have anti-D. It can develop after exposure to D.</p>
+        <p>For simplified ABO/Rh red blood cell transfusions, avoid donor cells bearing A, B or D antigens absent from the recipient. This rule does not apply to plasma. Actual transfusions require additional compatibility testing. Blood type alone cannot establish parentage or identify a suspect.</p>
+      </details>
+      <div class="actions">
+        <label>Unknown sample<select id="unknown"></select></label>
+        <button id="newSet" class="secondary">Reset and generate new samples</button>
+      </div>
+      <div id="typingForms"></div>
+      <p>Use fictional samples only. Add your name and date to the printed copy. Work stays in this tab.</p>
+      <button id="printTyping">Print / Save Blood Typing Report</button>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap bar"><strong>SAC Science</strong> St. Andrew’s College · Science Department</div></footer>
+</body></html>

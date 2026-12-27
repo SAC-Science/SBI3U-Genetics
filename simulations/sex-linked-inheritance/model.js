@@ -10,10 +10,14 @@ const XLink = (() => {
   ];
   const sizes = [10,100,1000,10000];
   const pairs = [[0,0],[0,1],[1,1],[0,2],[1,2]];
-  const example = i => examples[i];
+  // Keep the Z-linked example exclusive to the counsellor activity.
+  const pigeon={name:"Pigeon plumage dilution", symbols:["D","d"], supers:["ᴰ","ᵈ"]};
+  const bird=i=>i===examples.length;
+  const example=i=>bird(i)?pigeon:examples[i];
+  const sex=(i,g)=>(g>=3)===bird(i)?"Female":"Male";
   function label(i,a) {
-    if (a===2) return "Y";
-    return "X"+example(i).supers[a];
+    if (a===2) return bird(i)?"W":"Y";
+    return (bird(i)?"Z":"X")+example(i).supers[a];
   }
   const genotype = (i,g) => pairs[g].map(a=>label(i,a)).join("");
   function affected(i,g) {
@@ -21,6 +25,7 @@ const XLink = (() => {
   }
   function phenotype(i,g) {
     const carrier = !example(i).dominant && g===1;
+    if (bird(i)) return affected(i,g)?"Dilute":carrier?"Non-dilute carrier":"Non-dilute";
     if (example(i).fly) return affected(i,g) ? "White-eyed" : carrier ? "Red-eyed carrier" : "Red-eyed";
     return affected(i,g) ? "Affected" : carrier ? "Unaffected carrier" : "Unaffected";
   }
@@ -29,10 +34,11 @@ const XLink = (() => {
     return a===b ? [[a,1]] : [[a,.5],[b,.5]];
   }
   function combine(a,b) {
-    return b===2 ? 3+a : a+b;
+    return a===2 ? 3+b : b===2 ? 3+a : a+b;
   }
-  function cross(f,m) {
-    if (![0,1,2].includes(f) || ![3,4].includes(m)) throw RangeError("Invalid parental genotypes");
+  function cross(f,m,i=0) {
+    const [paired,single]=bird(i)?[m,f]:[f,m];
+    if (![0,1,2].includes(paired) || ![3,4].includes(single)) throw RangeError("Invalid parental genotypes");
     const rows=gametes(f), cols=gametes(m), expected=Array(5).fill(0);
     const cells=rows.map(([a,p])=>cols.map(([b,q])=>{
       const g=combine(a,b);
@@ -56,9 +62,11 @@ const XLink = (() => {
   const fraction = (n,d) => d ? n/d : null;
   // Accept counts or exact weights. Never divide a subgroup count by an assumed half.
   function summary(i,values) {
-    const total=sum(values), female=sum(values.slice(0,3)), male=sum(values.slice(3));
+    const total=sum(values);
+    const bySex=(list,name)=>sum(list.filter((_,g)=>sex(i,g)===name));
+    const female=bySex(values,"Female"), male=bySex(values,"Male");
     const hits=values.map((n,g)=>affected(i,g)?n:0);
-    const girls=sum(hits.slice(0,3)), boys=sum(hits.slice(3));
+    const girls=bySex(hits,"Female"), boys=bySex(hits,"Male");
     const rows=[];
     function add(base,key,n,d) {
       rows.push({base,key,n,d,p:fraction(n,d)});
@@ -69,7 +77,8 @@ const XLink = (() => {
     if (!example(i).dominant) add("all","carriers",values[1],total);
     add("male","trait",boys,male);
     add("female","trait",girls,female);
-    if (!example(i).dominant) add("female","carriers",values[1],female);
+    if (bird(i)) add("male","carriers",values[1],male);
+    else if (!example(i).dominant) add("female","carriers",values[1],female);
     return rows;
   }
   function ratio(values) {
@@ -80,7 +89,7 @@ const XLink = (() => {
   // Prefix lengths also map a selection across removal of optional caret notation.
   function format(text) {
     const glyphs={N:"ᴺ",n:"ⁿ",H:"ᴴ",h:"ʰ",D:"ᴰ",d:"ᵈ",w:"ʷ"};
-    return text.replace(/X\^?([NnHhDdw])/g,(_,a)=>"X"+glyphs[a]).replace(/Xʷ\+/g,"Xʷ⁺");
+    return text.replace(/Z\^?([Dd])/g,(_,a)=>"Z"+glyphs[a]).replace(/X\^?([NnHhDdw])/g,(_,a)=>"X"+glyphs[a]).replace(/Xʷ\+/g,"Xʷ⁺");
   }
   function percentage(text) {
     const raw=text.trim();
@@ -92,7 +101,7 @@ const XLink = (() => {
   function parse(i,text) {
     let raw=format(text.trim().replace(/\s+/g,""));
     const tokens=[0,1].map(a=>[label(i,a),a]);
-    tokens.push(["Y",2]);
+    tokens.push([label(i,2),2]);
     tokens.sort((a,b)=>b[0].length-a[0].length);
     const result=[];
     while(raw) {
@@ -123,6 +132,7 @@ const XLink = (() => {
       marks[id]=r<0||c<0 ? "Check both gametes first." :
         v.length!==2 ? "Enter two chromosomes. Check allele case." :
         v.join()===pairs[model.cells[r][c].g].join() ? "Correct" :
+        bird(i) ? "Combine the egg’s Z or W with the sperm’s Z. Check each allele." :
         v.includes(2)!==(model.cols[c][0]===2) ? "Check whether the sperm contributes X or Y." :
         "Combine the X allele in this row with the chromosome above.";
     }));
@@ -166,6 +176,16 @@ const XLink = (() => {
           hint:"The homozygous red-eyed female carries two wild-type alleles. Check the white-eyed male’s X."}
       ]}
   ];
-  return {format,percentage,examples,sizes,pairs,label,genotype,phenotype,affected,cross,sample,summary,ratio,parse,grade,cases};
+  const pigeonCase={name:"The Pigeon Breeder",i:4,
+      story:"A breeder crosses a heterozygous non-dilute male pigeon with a non-dilute female. Dilute is a recessive Z-linked trait. Predict the offspring genotypes and phenotypes by sex.",
+      parts:[{title:"Build-a-Bird · Plumage dilution",f:3,m:1,
+        hint:"Which parent has two copies of this locus? Check the meaning of heterozygous and the phenotype of each parent.",
+        question:"Why can a female pigeon express dilution with just one dilute allele?",
+        followUps:[
+          "Why can a male pigeon carry the dilute allele without expressing it?",
+          "Why can recessive sex-linked traits appear more readily in male humans but female pigeons?",
+          "Which parent contributes the chromosome that determines offspring sex in pigeons? Compare this with humans."
+        ]}]};
+  return {pigeonCase,bird,example,sex,format,percentage,examples,sizes,pairs,label,genotype,phenotype,affected,cross,sample,summary,ratio,parse,grade,cases};
 })();
 if (typeof module!=="undefined") module.exports=XLink;

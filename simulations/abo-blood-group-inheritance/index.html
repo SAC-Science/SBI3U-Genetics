@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../../shared/styles.css">
   <link rel="stylesheet" href="simulation.css">
   <script defer src="model.js"></script>
+  <script defer src="wells.js"></script>
   <script defer src="simulation.js"></script>
 </head>
 <body>
@@ -28,13 +29,14 @@
       <p>Predict blood types, compare probabilities with observations and decide what blood evidence can establish.</p>
       <p>In this model of the ABO blood group system, three alleles occur in the population. An individual normally carries two copies of the gene, one inherited from each parent. The combination is the genotype. The observable blood type is the phenotype.</p>
       <p>Iᴬ and Iᴮ are codominant. Both are expressed together, and each is dominant over i. In this model, ii produces Type O. During segregation each copy is equally likely to enter a gamete. Fertilizations are independent and survival is equal.</p>
-      <p>This simplified model covers only ABO. Use fictional examples only. Do not enter personal or family information. This activity cannot determine real parentage or identity.</p>
+      <p>Inheritance and forensic cases cover ABO only. Virtual Blood Typing also tests for Rh(D). Use fictional examples only. Do not enter personal or family information. This activity cannot determine real parentage or identity.</p>
     </details>
     <fieldset class="filters"><legend>Learning mode</legend>
       <label><input class="sr" type="radio" name="mode" value="explore" checked><span>Explore</span></label>
       <label><input class="sr" type="radio" name="mode" value="guided"><span>Guided Investigation</span></label>
       <label><input class="sr" type="radio" name="mode" value="forensic"><span>Forensic Investigation</span></label>
     </fieldset>
+    <p><a href="../../pre-labs/virtual-blood-typing/index.html">Pre-lab · Virtual Blood Typing</a></p>
     <div class="legend">
       <strong>Red blood cells</strong>
       <span><b class="triangle">▲</b> A antigen</span>
@@ -126,7 +128,7 @@
       </div>
       <div id="log"></div>
     </section>
-    <details class="panel"><summary>Application and extension</summary>
+    <details id="extension" class="panel"><summary>Application and extension</summary>
       <p>Can two different crosses produce exactly the same blood type frequencies? Compare the offspring genotypes and explain what blood typing leaves unknown.</p>
     </details>
   </div>

@@ -1,22 +1,24 @@
 "use strict";
 const X = XLink;
+const preLab=document.body.hasAttribute("data-pigeon");
+const activities=preLab?[X.pigeonCase]:X.cases;
 const $ = id => document.getElementById(id);
 const pct = p => p===null ? "N/A" : Number((100*p).toFixed(2))+"%";
-const sexes = ["Female","Male"];
-const sex = g => sexes[Number(g>=3)];
+const sex = g => X.sex(example,g);
+const bird = () => X.bird(example);
 const spaces = new Map(), choices = new Map();
-let mode="explore", example=0, caseNo=0, current, model, context;
+let mode=preLab?"cases":"explore", example=0, caseNo=0, current, model, context;
 const ordered = list => list.map((_,i)=>i);
 const symbol = a => X.label(example,a);
 const gene = g => X.genotype(example,g);
 const trait = g => X.phenotype(example,g);
-const fly = () => X.examples[example].fly;
-const target = i => X.examples[i].fly ? "white-eyed" : "affected";
+const fly = () => X.example(example).fly;
+const target = i => X.bird(i)?"dilute": X.example(i).fly ? "white-eyed" : "affected";
 const bases = {all:"all offspring",male:"male offspring",female:"female offspring"};
 function outcomes(i,values) {
   const t=target(i);
   const terms={trait:t,males:t+" males",females:t+" females",
-    carriers:X.examples[i].fly?"red-eyed carriers":"unaffected carriers"};
+    carriers:X.bird(i)?"non-dilute carrier males":X.example(i).fly?"red-eyed carriers":"unaffected carriers"};
   return X.summary(i,values).map((row,j)=>{
     const term=terms[row.key], denominator=bases[row.base];
     return {...row,j,term,denominator,question:"What percentage of "+denominator+" are expected to be "+term+"?"};
@@ -32,7 +34,10 @@ function optionList(id,items,selected) {
   $(id).value=selected;
 }
 function keyText(i) {
-  const e=X.examples[i];
+  const e=X.example(i);
+  if (X.bird(i)) return `<h3>Sex chromosomes in two systems</h3>
+    ${table("Chromosomes contributed by each parent",'<thead><tr><th>Species</th><th>Female → egg</th><th>Male → sperm</th></tr></thead><tbody><tr><th>Human</th><td>XX → X</td><td>XY → X or Y</td></tr><tr><th>Pigeon</th><td>ZW → Z or W</td><td>ZZ → Z</td></tr></tbody>')}
+    <p><strong>Z-linked recessive</strong> · Zᴰ non-dilute · Zᵈ dilute. W carries no corresponding allele. Each egg has equal probability of carrying Z or W.</p>`;
   const meanings = e.fly ? ["red-eyed (wild type)","white-eyed"] :
     e.dominant ? ["dominant trait-associated allele","recessive allele"] : ["typical allele","trait-associated allele"];
   return `<p><strong>${e.dominant?"X-linked dominant · conceptual example":"X-linked recessive"} · ${e.name}</strong></p>
@@ -40,17 +45,17 @@ function keyText(i) {
     <small>${e.dominant?"One copy of the dominant allele is enough to express the trait in this model. ":""}Y has no corresponding allele at this locus. Diagrams are schematic.</small>`;
 }
 
-// The same band marks the locus on every X. Y has no band or allele.
+// The band marks the locus on X or Z. Y and W have no allele here.
 function chromosomes(g) {
   const art=X.pairs[g].map((a,j)=>{
     const colour=a===2?"#246c65":"#365989";
-    const path=a===2?"M14 15L31 43L48 15M31 43V69":"M14 12L48 73M48 12L14 73";
+    const path=bird() ? (a===2?"M31 38V69":"M20 12V69") : a===2?"M14 15L31 43L48 15M31 43V69":"M14 12L48 73M48 12L14 73";
     return `<g transform="translate(${j*68} 0)">
       <path d="${path}" stroke="${colour}" fill="none" stroke-width="13" stroke-linecap="round"/>
       ${a===2?"":'<path d="M14 25L27 18" stroke="white" stroke-width="6"/><circle cx="20" cy="22" r="3" fill="#a51c30"/>'}
       <text x="31" y="99" text-anchor="middle" fill="#203555" font-size="20" font-weight="600">${symbol(a)}</text></g>`;
   }).join("");
-  return `<svg viewBox="0 0 134 106" role="img" aria-label="${sex(g)} ${gene(g)}. White bands mark the locus on each X chromosome.">${art}</svg>`;
+  return `<svg viewBox="0 0 134 106" role="img" aria-label="${sex(g)} ${gene(g)}. White bands mark the locus on each ${bird()?"Z":"X"} chromosome.">${art}</svg>`;
 }
 function parent(g,list) {
   return `<div class="chrom">${chromosomes(g)}<div><strong>${trait(g)}</strong><p>Gametes</p>
@@ -76,10 +81,10 @@ function rates(values,observed=false) {
 function breakdown(m) {
   const types=m.expected.map((p,g)=>({p,g})).filter(v=>v.p);
   const hits=types.filter(v=>X.affected(example,v.g)).reduce((n,v)=>n+v.p,0);
-  const outcomes=fly()?"white-eyed : red-eyed":"affected : unaffected";
+  const outcomes=bird()?"non-dilute : dilute":fly()?"white-eyed : red-eyed":"affected : unaffected";
   return `<p><strong>Expected genotype ratio</strong><br>${types.map(v=>gene(v.g)).join(" : ")} = ${X.ratio(types.map(v=>v.p))}</p>
-    <p><strong>Expected phenotype ratio</strong><br>${outcomes} = ${X.ratio([hits,1-hits])}</p>
-    <small>${X.examples[example].dominant?"Everyone with the dominant allele expresses the trait in this model.":"Carriers count with the "+(fly()?"red-eyed":"unaffected")+" offspring in this ratio."}</small>`;
+    <p><strong>Expected phenotype ratio</strong><br>${outcomes} = ${X.ratio(bird()?[1-hits,hits]:[hits,1-hits])}</p>
+    <small>${X.example(example).dominant?"Everyone with the dominant allele expresses the trait in this model.":"Carriers count with the "+(bird()?"non-dilute":fly()?"red-eyed":"unaffected")+" offspring in this ratio."}</small>`;
 }
 function explanation() {
   const t=target(example);
@@ -88,10 +93,11 @@ function explanation() {
 // Only compare hypotheses after the student has revealed both solutions.
 function caseReview() {
   if (mode!=="cases") return "";
+  if (preLab) return "";
   if (caseNo===1) return '<p class="info">Check the offspring phenotypes. All sons are unaffected. All daughters are unaffected carriers. How do their genotypes differ?</p>';
   if (caseNo===2) return '<p class="info">A daughter can express this recessive trait when both her X chromosomes carry the recessive allele. Trace one copy back to each parent.</p>';
   if (caseNo<3) return "";
-  const parts=X.cases[caseNo].parts.slice(0,2);
+  const parts=activities[caseNo].parts.slice(0,2);
   const work=parts.map((task,j)=>spaces.get(workKey(caseKey(caseNo,j),task.f,task.m)));
   if (!work.every(s=>s?.solved)) return "";
   const columns=work.map(s=>outcomes(example,X.cross(s.f,s.m).expected));
@@ -113,7 +119,7 @@ function trials() {
   const rows=X.pairs.map((_,g)=>[gene(g)+" · "+sex(g)+" · "+trait(g),model.expected[g],last?.counts[g]]);
   const hits=X.summary(example,model.expected)[0].p;
   const observed=last && X.summary(example,last.counts)[0].n;
-  rows.push([fly()?"White-eyed":"Affected",hits,observed],[fly()?"Red-eyed":"Unaffected",1-hits,last && last.n-observed]);
+  rows.push([bird()?"Dilute":fly()?"White-eyed":"Affected",hits,observed],[bird()?"Non-dilute":fly()?"Red-eyed":"Unaffected",1-hits,last && last.n-observed]);
   $("observed").innerHTML=(last?"<h3>Observed percentages</h3>"+rates(last.counts,true):"")+
     table("Frequencies among all offspring · The final two rows pool phenotypes",
       '<thead><tr>'+["Outcome","Expected","Observed","Count","0–100% · Expected above, observed below"].map(x=>'<th scope="col">'+x+'</th>').join("")+"</tr></thead><tbody>"+
@@ -134,13 +140,13 @@ function formatInput(field) {
   field.setSelectionRange(start,end,direction);
 }
 function fields() {
-  const e=X.examples[example];
+  const e=X.example(example);
   const input=(id,label)=>`<input data-id="${id}" aria-label="${label}" aria-describedby="mark-${id}" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="32"><small id="mark-${id}"></small>`;
   const top=model.cols.map((_,c)=>'<th scope="col">Sperm '+(c+1)+input("c"+c,"Sperm "+(c+1))+"</th>").join("");
   const rows=model.rows.map((_,r)=>'<tr><th scope="row">Egg '+(r+1)+input("r"+r,"Egg "+(r+1))+"</th>"+
     model.cols.map((_,c)=>"<td>"+input("g"+r+c,"Offspring from egg "+(r+1)+" and sperm "+(c+1))+"</td>").join("")+"</tr>").join("");
   $("practice").innerHTML=`<h2>Build Your Punnett Square</h2>
-    <p>Enter each distinct gamete once, in any order. Type X${e.symbols[0]}, X${e.symbols[1]} or Y. Join two chromosome codes for each offspring. Case matters. Superscripts are accepted.</p>
+    <p>Enter each distinct gamete once, in any order. Type ${bird()?"ZD, Zd or W":`X${e.symbols[0]}, X${e.symbols[1]} or Y`}. Join two chromosome codes for each offspring. Case matters. Superscripts are accepted.</p>
     ${table("Your Punnett square",'<thead><tr><th scope="col">Gametes</th>'+top+"</tr></thead><tbody>"+rows+"</tbody>","square")}
     <h3>Calculate percentages</h3><p>Enter 0 to 100, with or without a % sign. For each question, count only the offspring named in the heading before calculating the percentage.</p>
     ${grouped(outcomes(example,model.expected),r=>"<label>"+r.question+input("p"+r.j,r.question)+"</label>")}
@@ -241,14 +247,14 @@ function compare(reverse=false) {
 }
 
 // Key work by investigation AND part: a daughter can repeat her mother's cross.
-const parts=X.cases.map(()=>0);
+const parts=activities.map(()=>0);
 const caseKey=(index,part)=>"cases-"+index+"-"+part;
-const activePart=()=>X.cases[caseNo].parts[parts[caseNo]];
+const activePart=()=>activities[caseNo].parts[parts[caseNo]];
 const workKey=(ctx,f,m)=>ctx+"-"+f+"-"+m;
-const complete=s=>!!(s?.solved && s.trials.length && s.conclusion.trim());
+const complete=s=>!!(s?.solved && s.trials.length && s.conclusion.trim() && s.responses.every(v=>v.trim()));
 function progress() {
   if (mode!=="cases") return;
-  const tasks=X.cases[caseNo].parts;
+  const tasks=activities[caseNo].parts;
   const statuses=tasks.map((task,j)=>{
     const s=spaces.get(workKey(caseKey(caseNo,j),task.f,task.m));
     return complete(s);
@@ -264,7 +270,7 @@ function progress() {
   $("nextPart").disabled=!complete(current);
 }
 $("nextPart").onclick=()=>{
-  const j=X.cases[caseNo].parts.findIndex((part,k)=>!complete(spaces.get(workKey(caseKey(caseNo,k),part.f,part.m))));
+  const j=activities[caseNo].parts.findIndex((part,k)=>!complete(spaces.get(workKey(caseKey(caseNo,k),part.f,part.m))));
   if (j<0) return;
   parts[caseNo]=j;
   openSpace();
@@ -289,6 +295,14 @@ function render() {
   $("conclude").hidden=!ready || mode==="explore" || !s.trials.length;
   $("conclusion").value=s.conclusion;
   const task=mode==="cases" ? activePart() : null;
+  $("followUps").replaceChildren(...(task?.followUps || []).map((prompt,k)=>{
+    const label=document.createElement("label"), field=document.createElement("textarea");
+    field.rows=3;
+    field.value=s.responses[k];
+    field.oninput=()=>{ s.responses[k]=field.value; progress(); };
+    label.append(prompt,field);
+    return label;
+  }));
   $("question").textContent=task?.question || "Compare expected and observed results. Cite counts, identify your denominators and explain the inheritance pattern.";
   $("focusQuestion").textContent=task ? (task.detail || "Use the expected percentages and your observations to support your answer.") : "";
   $("nextPart").hidden=true;
@@ -302,12 +316,12 @@ function render() {
 }
 function openSpace() {
   const cases=mode==="cases", reciprocal=mode==="reciprocal";
-  example=cases ? X.cases[caseNo].i : Number($("example").value);
+  example=cases ? activities[caseNo].i : Number($("example").value);
   context=cases ? caseKey(caseNo,parts[caseNo]) : mode+"-"+example;
   $("selector").hidden=cases;
   $("scenario").hidden=$("export").hidden=!cases;
   if (cases) {
-    const item=X.cases[caseNo];
+    const item=activities[caseNo];
     $("story").textContent=item.story;
     optionList("part",item.parts.map((task,j)=>[j,task.title]),parts[caseNo]);
     $("partLabel").hidden=item.parts.length===1;
@@ -324,22 +338,24 @@ function openSpace() {
     return;
   }
   const [f,m]=choices.get(context) || (cases ? ["",""] : [1,3]);
-  for (const [id,indexes,value] of [["female",[0,1,2],f],["male",[3,4],m]]) {
+  $("eggPair").textContent=bird()?"(ZW)":"(XX)";
+  $("spermPair").textContent=bird()?"(ZZ)":"(XY)";
+  for (const [id,indexes,value] of [["female",bird()?[3,4]:[0,1,2],f],["male",bird()?[0,1,2]:[3,4],m]]) {
     const items=indexes.map(g=>[g,gene(g)]);
     if (cases) items.unshift(["","Choose a genotype"]);
     optionList(id,items,value);
   }
   const key=workKey(context,f,m);
-  if (!spaces.has(key)) spaces.set(key,{context,f,m,i:example,answers:{},prediction:"",conclusion:"",
+  if (!spaces.has(key)) spaces.set(key,{context,f,m,i:example,responses:cases?(activePart().followUps||[]).map(()=>""):[],answers:{},prediction:"",conclusion:"",
     size:100,trials:[],solved:mode==="explore",started:false});
   current=spaces.get(key);
-  model=f===""||m==="" ? null : X.cross(f,m);
+  model=f===""||m==="" ? null : X.cross(f,m,example);
   $("prediction").disabled=!model;
   $("begin").disabled=!model;
   render();
 }
 optionList("example",X.examples.map((e,i)=>[i,e.name]),0);
-optionList("case",X.cases.map((c,i)=>[i,(i+1)+". "+c.name]),0);
+optionList("case",activities.map((c,i)=>[i,(i+1)+". "+c.name]),0);
 optionList("size",X.sizes.map(n=>[n,n.toLocaleString("en-CA")]),100);
 document.querySelectorAll("input[name=mode]").forEach(radio=>radio.onchange=()=>{
   mode=radio.value;
@@ -407,12 +423,16 @@ function prepareReport() {
   };
   const crest=document.querySelector(".brand").cloneNode(true);
   paper.append(crest);
-  add(paper,"h1","SBI3U Genetics · The Genetic Counsellor");
+  if (preLab) {
+    add(paper,"h1","SBI3U Genetics · Lab — Build-a-Bird · The Pigeon Breeder");
+    add(paper,"p","Student name ______________________________   Date ______________");
+    PigeonLab.report(paper,add);
+  } else add(paper,"h1","SBI3U Genetics · The Genetic Counsellor");
   add(paper,"p","Fictional scenarios · Completion records participation. Calculations are the student’s own entries.");
-  X.cases.forEach((item,index)=>{
+  activities.forEach((item,index)=>{
     if (!printAll && index!==caseNo) return;
     const section=add(paper,"section","");
-    add(section,"h2",(index+1)+". "+item.name+" · "+X.examples[item.i].name);
+    add(section,"h2",preLab?"E. The Pigeon Breeder Investigation":(index+1)+". "+item.name+" · "+X.example(item.i).name);
     add(section,"p",item.story);
     item.parts.forEach((part,j)=>{
       const ctx=caseKey(index,j);
@@ -435,11 +455,11 @@ function prepareReport() {
         };
         const value=id=>reportValue(s.answers[id]);
         row(grid,["Egg / sperm",value("c0"),value("c1")],true);
-        const rowCount=Number.isInteger(s.f)?(s.f===1?2:1):2;
+        const rowCount=Number.isInteger(s.f)?(X.pairs[s.f][0]===X.pairs[s.f][1]?1:2):2;
         for (let r=0;r<rowCount;r++) row(grid,[value("r"+r),value("g"+r+"0"),value("g"+r+"1")]);
         const calculations=add(section,"table","");
         row(calculations,["Relative to","Outcome","Student calculation"],true);
-        const metrics=outcomes(item.i,X.cross(part.f,part.m).expected);
+        const metrics=outcomes(item.i,X.cross(part.f,part.m,item.i).expected);
         for (const r of metrics) row(calculations,[r.denominator,r.term,reportValue(s.answers["p"+r.j],true)]);
         if (!s.trials.length) add(section,"p","Experimental trial — Incomplete");
         for (const [k,trial] of s.trials.entries()) {
@@ -453,6 +473,10 @@ function prepareReport() {
         add(section,"h4",part.question);
         if (part.detail) add(section,"p",part.detail);
         add(section,"p",s.conclusion?.trim()?s.conclusion:"Incomplete");
+        part.followUps?.forEach((prompt,k)=>{
+          add(section,"h4",prompt);
+          add(section,"p",s.responses?.[k]?.trim()?s.responses[k]:"Incomplete");
+        });
       }
     });
   });
@@ -469,5 +493,5 @@ function printReport(all) {
   window.print();
 }
 $("printCurrent").onclick=()=>printReport(false);
-$("printAll").onclick=()=>printReport(true);
+if (!preLab) $("printAll").onclick=()=>printReport(true);
 openSpace();

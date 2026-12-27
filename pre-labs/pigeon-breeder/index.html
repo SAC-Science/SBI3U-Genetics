@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Pigeon Breeder | SAC Science</title>
+  <link rel="stylesheet" href="../../shared/styles.css">
+  <link rel="stylesheet" href="../../simulations/sex-linked-inheritance/simulation.css">
+  <script defer src="../../simulations/sex-linked-inheritance/model.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
+  <script defer src="../../simulations/sex-linked-inheritance/simulation.js"></script>
+</head>
+<body data-pigeon>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <div class="brand"><img src="../../assets/branding/sac-crest.jpg" alt="St. Andrew’s College" width="68" height="68">SAC Science</div>
+  <nav aria-label="Main"><a href="../../index.html#library">Resource library</a><a href="#workspace">Investigation</a></nav>
+</div></header>
+<main id="main">
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">SBI3U / Genetics · Lab — Build-a-Bird</div>
+    <h1>The Pigeon Breeder</h1>
+    <p>Which traits can you predict from a pigeon’s appearance, and which could be hidden?</p>
+  </div></div>
+  <noscript>Enable JavaScript to use this simulation.</noscript>
+  <div class="wrap stack">
+    <nav class="panel" aria-label="Pre-lab sections">
+      <a href="#traits">A. Traits</a><a href="#patterns">B. Inheritance</a><a href="#systems">C. Chromosomes</a>
+      <a href="#checkIn">D. Knowledge check</a><a href="#workspace">E. Investigation</a>
+    </nav>
+    <section class="panel" id="traits">
+      <h2>A. Inherited Characteristics of Pigeons</h2>
+      <p>Expand a characteristic to compare the drawings. These simplified models isolate one feature at a time. Real plumage reflects several genes. Only the dilute cross is required here.</p>
+      <div id="cards"></div>
+    </section>
+    <section class="panel" id="patterns">
+      <h2>B. Understanding Inheritance Patterns</h2>
+      <div class="scroll" role="region" aria-label="Inheritance reference" tabindex="0">
+        <table><caption>Seven characteristics at a glance</caption>
+        <thead><tr><th>Characteristic</th><th>Inheritance pattern</th><th>Genetics concept</th></tr></thead>
+        <tbody id="reference"></tbody></table>
+      </div>
+      <p><strong>Dominance</strong> describes how two alleles of the same gene affect a heterozygote. <strong>Epistasis</strong> occurs when one gene masks or modifies the expression of a different gene. A hidden pattern allele can still pass to offspring.</p>
+    </section>
+    <section class="panel" id="systems">
+      <h2>C. Comparing Sex Chromosome Systems</h2>
+      <div id="key"></div>
+      <div class="diagrams" id="gametes"></div>
+      <p>In these models, human males produce two kinds of sperm by sex chromosome. In pigeons, females produce two kinds of eggs. Follow the branches to see which parent contributes the variable chromosome.</p>
+    </section>
+    <section class="panel controls" id="checkIn">
+      <h2>D. Check Your Understanding</h2>
+      <p>Choose an answer for immediate feedback. Retry as often as you like. Your report records the latest choice for each question.</p>
+      <div id="quiz"></div>
+      <p role="status" id="quizStatus"></p>
+      <button class="secondary" id="clearQuiz">Reset knowledge check</button>
+    </section>
+    <section class="panel controls" id="workspace">
+      <label id="selector" hidden>Biological example<select id="example"></select></label>
+      <div id="scenario" hidden>
+        <h2>E. The Pigeon Breeder Investigation</h2>
+        <p>Assume independent fertilizations, equal survival and complete dominance at this locus. Your teacher will review your written explanations.</p>
+        <label hidden>Investigation<select id="case"></select></label>
+        <p class="info" id="story"></p>
+        <label id="partLabel">Required cross<select id="part"></select></label>
+        <p id="partStory"></p>
+        <p id="progress" role="status"></p>
+      </div>
+      <div id="setup">
+        <p>Zᴰ · Non-dilute &nbsp; Zᵈ · Dilute &nbsp; W · No allele here</p>
+        <div class="parents">
+          <div><label>Female parent <span id="eggPair">(XX)</span><select id="female"></select></label><div id="mother"></div></div>
+          <strong aria-hidden="true">×</strong>
+          <div><label>Male parent <span id="spermPair">(XY)</span><select id="male"></select></label><div id="father"></div></div>
+        </div>
+        <div id="predictionStage" hidden>
+          <label>Predict the outcomes. Explain how each parent contributes to your prediction.<textarea rows="3" id="prediction"></textarea></label>
+          <small>Each parental pairing keeps its own work until you leave or reload this page.</small>
+          <button id="begin">Build my square</button>
+          <p id="caseHint" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="panel controls investigation" id="practice" hidden></section>
+    <section class="panel" id="solution" hidden></section>
+    <section class="panel controls" id="experiment" hidden>
+      <h2>Experimental offspring</h2>
+      <div class="actions">
+        <label>Offspring per trial<select id="size"></select></label>
+        <button id="run">Run trial</button>
+        <button id="reset" class="secondary">Reset results</button>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="observed"></div>
+    </section>
+    <section id="conclude" class="panel controls investigation" hidden>
+      <h2>Evidence and conclusion</h2>
+      <p id="focusQuestion"></p>
+      <label><span id="question"></span><textarea rows="4" id="conclusion"></textarea></label>
+      <div id="followUps"></div>
+      <button class="secondary" id="nextPart" hidden>Next required cross</button>
+    </section>
+    <section class="panel" id="reciprocal" hidden></section>
+    <section id="export" class="panel" hidden>
+      <h2>Investigation report</h2>
+      <p>Save your work before leaving. Add your name and date on the printed copy. Reports mark unfinished responses and preserve your own answers. Completion indicates that the work was entered, not that every answer was correct.</p>
+      <div class="actions">
+        <button id="printCurrent">Print / Save Pre-Lab Report</button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap bar"><strong>SAC Science</strong> St. Andrew’s College · Science Department</div></footer>
+<article id="paper"></article>
+</body></html>

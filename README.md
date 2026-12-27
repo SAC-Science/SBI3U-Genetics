@@ -8,6 +8,10 @@ These resources are designed to supplement classroom instruction through interac
 ## Learning Resources
 
 ### Genetics
+
+[Open the Genetics Resource Library](index.html) for four interactive simulations and two [standalone pre-labs](pre-labs/README.md). Virtual Blood Typing prepares students for All About Blood, and The Pigeon Breeder prepares them for Build-a-Bird. Planned resources are marked on the homepage.
+
+### Topics
 - Interactive genetics and inheritance simulations
 - Punnett square investigations
 - Pedigree analysis

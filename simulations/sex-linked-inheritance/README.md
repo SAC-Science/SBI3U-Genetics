@@ -14,7 +14,7 @@ This resource targets the sex-linked Punnett square component of SBI3U D2.3 and 
 
 ## Examples and notation
 
-| Example | First X allele | Second X allele | Model |
+| Example | First allele | Second allele | Model |
 | --- | --- | --- | --- |
 | Red–green colour vision deficiency | Xᴺ (XN) | Xⁿ (Xn) | Recessive |
 | Hemophilia A | Xᴴ (XH) | Xʰ (Xh) | Recessive |
@@ -39,6 +39,8 @@ Open index.html directly from the intact repository in a modern browser with Jav
 | The Unexpected Daughter | What evidence does an affected daughter give about each parent? |
 | The Unknown Genotype | Compare a homozygous and a heterozygous mother given an unaffected son and daughter. In Part B, treat the daughter as a carrier and investigate her children in a separate square. |
 | The Fruit Fly Experiment | Recreate the two first-generation reciprocal crosses in *Drosophila melanogaster*. Compare red-eyed carriers and white-eyed males, then use paternal transmission to explain the difference. |
+
+[The Pigeon Breeder](../../pre-labs/pigeon-breeder/index.html) uses the shared model and workspace in a separate [Build-a-Bird pre-lab](../../pre-labs/README.md). Its responses and report are separate from The Genetic Counsellor.
 
 Use only the supplied fictional scenarios. Do not enter, collect or ask students to disclose personal medical, genetic or family information. There is no network submission or persistent storage. Each pairing retains work separately in the current page. Reloading can erase it. Open-ended predictions and conclusions require teacher review. The activities are designed for practice, not secure assessment.
 
@@ -67,6 +69,8 @@ For example, a recessive carrier female crossed with an unaffected male gives an
 The simplified XX/XY model assumes equal survival, independent fertilizations, no new mutations and predictable expression. It does not cover every chromosome configuration, variation in sex development or mechanism of sex determination. The fly example models transmission at one locus. Human heterozygotes can show variable expression, including through X inactivation. Colour vision deficiency has more complex genetic causes than this one-locus example. These percentages are not personal risk estimates. See MedlinePlus Genetics on [colour vision deficiency](https://medlineplus.gov/genetics/condition/color-vision-deficiency/) and [hemophilia](https://medlineplus.gov/genetics/condition/hemophilia/).
 
 ## Implementation and QA
+
+The Z-linked tests check all six parental combinations, sex, gametes, carrier status, unequal subgroup sizes and case-sensitive notation. Chrome checks covered the pigeon square, ratio, responses and standalone report.
 
 - **index.html** provides the shared SAC Science header, relative links, labelled controls, workspace and report container.
 - **simulation.css** extends the shared styles with responsive chromosome, square, probability, feedback and print layouts.

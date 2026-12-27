@@ -120,10 +120,35 @@ const carrierCross=[.25,.25,0,.25,.5,0,.5];
 const results=[
   [carrierCross],[[0,0,0,.5,0,0,1]],[[.5,.25,.25,.25,.5,.5,.5]],
   [[0,0,0,0,0,0,0],carrierCross,carrierCross],
-  [[.5,.5,0,.5,1,0,1],[0,0,0,.5,0,0,1]]
+  [[.5,.5,0,.5,1,0,1],[0,0,0,.5,0,0,1]],
+  [[.25,0,.25,.25,0,.5,.5]]
 ];
-X.cases.forEach((item,i)=>{
-  assert.deepEqual(item.parts.map(t=>[t.f,t.m]),[[[1,3]],[[0,4]],[[1,4]],[[0,3],[1,3],[1,3]],[[2,3],[0,4]]][i]);
-  item.parts.forEach(({f,m},j)=>assert.deepEqual(X.summary(item.i,X.cross(f,m).expected).map(r=>r.p),results[i][j]));
+assert.equal(X.cases.length,5);
+[...X.cases,X.pigeonCase].forEach((item,i)=>{
+  assert.deepEqual(item.parts.map(t=>[t.f,t.m]),[[[1,3]],[[0,4]],[[1,4]],[[0,3],[1,3],[1,3]],[[2,3],[0,4]],[[3,1]]][i]);
+  item.parts.forEach(({f,m},j)=>assert.deepEqual(X.summary(item.i,X.cross(f,m,item.i).expected).map(r=>r.p),results[i][j]));
 });
-console.log("Passed",crosses,"ordered crosses,",samples,"samples, segregation, probabilities, notation, reciprocal comparisons and five cases.");
+console.log("Passed",crosses,"ordered crosses,",samples,"samples, segregation, probabilities, notation, reciprocal comparisons and five cases plus the standalone pre-lab.");
+const bird=X.pigeonCase.i, pigeon=X.cross(3,1,bird);
+assert.deepEqual(pigeon.rows,[[0,.5],[2,.5]]);
+assert.deepEqual(pigeon.cols,[[0,.5],[1,.5]]);
+assert.deepEqual(pigeon.cells.flat().map(c=>c.g),[0,1,3,4]);
+assert.deepEqual(pigeon.expected,[.25,.25,0,.25,.25]);
+assert.deepEqual(X.pairs.map((_,g)=>X.sex(bird,g)),["Male","Male","Male","Female","Female"]);
+assert.deepEqual(X.pairs.map((_,g)=>X.phenotype(bird,g)),["Non-dilute","Non-dilute carrier","Dilute","Non-dilute","Dilute"]);
+assert.deepEqual(X.summary(bird,[1,2,1,3,3]).map(r=>r.p),[.4,.1,.3,.2,.25,.5,.5]);
+assert.equal(X.format("ZD Zd ZDZd ZdW"),"Zᴰ Zᵈ ZᴰZᵈ ZᵈW");
+assert.deepEqual(X.parse(bird,"WZd"),[1,2]);
+assert.deepEqual(X.parse(bird,"ZdZD"),[0,1]);
+for (const bad of ["ZDY","XdW","zdW"]) assert.deepEqual(X.parse(bird,bad),[]);
+const answers={r0:"W",r1:"ZD",c0:"Zd",c1:"ZD",g00:"WZd",g01:"ZDW",g10:"ZdZD",g11:"ZDZD"};
+assert.ok(X.grade(bird,pigeon,answers).ok);
+assert.ok(!X.grade(bird,pigeon,{...answers,g00:"ZDW"}).ok);
+for (const f of [3,4]) for (const m of [0,1,2]) {
+  const model=X.cross(f,m,bird);
+  assert.equal(model.expected[3]+model.expected[4],.5);
+  const counts=X.sample(model,1000,random);
+  assert.equal(counts.reduce((a,b)=>a+b),1000);
+  counts.forEach((n,g)=>assert.ok(!n||model.expected[g]));
+}
+console.log("Passed ZZ/ZW segregation, sex, carriers, probabilities and notation.");

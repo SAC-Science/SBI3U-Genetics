@@ -26,7 +26,7 @@
     <details class="panel objectives">
       <summary>Learning objectives and model assumptions</summary>
       <p>Track an allele through a cross, interpret a Punnett square and explain why changing the group you count changes a probability. Compare predictions with repeated trials.</p>
-      <p>In this simplified model, females are XX and males are XY. Each egg contributes one X. A sperm contributes X or Y with equal probability. Males are hemizygous for the modelled gene because their Y lacks a corresponding allele. A father contributes his Y to sons and his X to daughters.</p>
+      <p>In the XX/XY examples, females are XX and males are XY. Each egg contributes one X. A sperm contributes X or Y with equal probability. Males are hemizygous for the modelled gene because their Y lacks a corresponding allele. A father contributes his Y to sons and his X to daughters.</p>
       <p>The model assumes independent fertilizations, equal survival and predictable expression. Real expression can vary in heterozygotes, including through X inactivation. A carrier may have symptoms. The colour vision example simplifies several possible genetic causes to a single gene. The model does not represent all variations in sex development or chromosome number.</p>
       <p>Use only the fictional scenarios. Do not enter personal health, genetic or family information. This activity cannot assess individual medical risk. Work stays in this tab and may be lost on reload.</p>
     </details>
@@ -36,6 +36,7 @@
       <label><input class="sr" type="radio" name="mode" value="reciprocal"><span>Reciprocal Crosses</span></label>
       <label><input class="sr" type="radio" name="mode" value="cases"><span>The Genetic Counsellor</span></label>
     </fieldset>
+    <p><a href="../../pre-labs/pigeon-breeder/index.html">Pre-lab · The Pigeon Breeder</a></p>
     <section class="panel controls" id="workspace">
       <label id="selector">Biological example<select id="example"></select></label>
       <div id="scenario" hidden>
@@ -50,9 +51,9 @@
       <div id="key"></div>
       <div id="setup">
         <div class="parents">
-          <div><label>Female parent (XX)<select id="female"></select></label><div id="mother"></div></div>
+          <div><label>Female parent <span id="eggPair">(XX)</span><select id="female"></select></label><div id="mother"></div></div>
           <strong aria-hidden="true">×</strong>
-          <div><label>Male parent (XY)<select id="male"></select></label><div id="father"></div></div>
+          <div><label>Male parent <span id="spermPair">(XY)</span><select id="male"></select></label><div id="father"></div></div>
         </div>
         <div id="predictionStage" hidden>
           <label>Predict the outcomes. Explain how each parent contributes to your prediction.<textarea rows="3" id="prediction"></textarea></label>
@@ -78,6 +79,7 @@
       <h2>Evidence and conclusion</h2>
       <p id="focusQuestion"></p>
       <label><span id="question"></span><textarea rows="4" id="conclusion"></textarea></label>
+      <div id="followUps"></div>
       <button class="secondary" id="nextPart" hidden>Next required cross</button>
     </section>
     <section class="panel" id="reciprocal" hidden></section>
