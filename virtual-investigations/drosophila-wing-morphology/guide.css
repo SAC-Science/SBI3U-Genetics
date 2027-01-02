@@ -1,0 +1,90 @@
+h1 { font-size:clamp(2rem,4vw,3.35rem) }
+.hero h1 { max-width:70% }
+.hero .wrap::after { left:71% }
+.layout { display:grid; grid-template-columns:18rem minmax(0,1fr); gap:var(--gap); padding-block:1.6rem 3rem; align-items:start }
+aside h2 { font-size:1.18rem }
+#path { display:grid; gap:.15rem; margin-bottom:1rem }
+#path a { display:flex; align-items:center; gap:.55rem; padding:.45rem; min-height:44px; border:0; border-radius:.4rem; font-size:.94rem; color:var(--ink) }
+#path span { display:grid; place-items:center; flex:none; width:1.65rem; height:1.65rem; border:1px solid var(--slate); border-radius:50%; color:#275575 }
+.identity { display:none }
+#path a:not([aria-current]):hover { background:#eaf1f6; text-decoration:underline }
+#path a:focus-visible { outline:3px solid #245575; outline-offset:1px }
+#path a[aria-current] { background:#f9ecee; color:var(--deep) }
+#path [aria-current] { box-shadow:inset 3px 0 var(--deep); text-decoration:underline; text-underline-offset:.2rem }
+#path [aria-current] span { color:white; background:var(--deep); border-color:var(--deep) }
+aside .button { text-align:center }
+small { display:block; color:var(--muted); margin-top:.6rem }
+#reading { min-width:0 }
+section { scroll-margin-top:1rem }
+.category { color:var(--deep) }
+section h2 { font:700 clamp(1.5rem,2.8vw,2.15rem)/1.19 var(--display); margin-bottom:1rem }
+section h3 { margin-top:1.3rem }
+li { margin-bottom:.55rem; padding-left:.25rem }
+ol,ul { padding-left:1.4rem }
+li::marker { color:var(--deep); font-weight:700 }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0 }
+figure { margin:0; text-align:center; min-width:0 }
+.plate { background:radial-gradient(white,#e4eef3); border-radius:.7rem }
+.plate svg { width:100%; height:clamp(170px,19vw,235px); display:block }
+figcaption { margin-top:.5rem; font-size:.95rem }
+.formula { font-weight:600; background:var(--ground); padding:1rem }
+#steps { margin-top:1rem; justify-content:space-between }
+#steps a:last-child:not(.secondary) { margin-left:auto }
+#steps a { max-width:100%; text-align:center }
+legend { font-weight:bold }
+#submit label { display:flex; align-items:flex-start; gap:.65rem; padding:.6rem 0; border-bottom:1px solid var(--line); cursor:pointer }
+input { width:1.15rem; height:1.15rem; margin:.2rem 0; flex:none; accent-color:var(--deep) }
+fieldset { margin:1rem 0 }
+@media screen {
+  .guided #reading section:not(.current) { display:none }
+}
+@media(min-width:960px) and (min-height:810px) {
+  aside { position:sticky; top:1rem }
+}
+@media(max-width:920px) {
+  .layout { grid-template-columns:minmax(0,1fr) }
+  #path { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  aside.panel { padding:1rem }
+}
+@media(max-width:704px) {
+  .hero .wrap { padding-bottom:1.6rem }
+  .hero .wrap::after { display:none }
+  .hero h1 { max-width:none }
+  header nav { gap:.5rem 1rem }
+  #steps a { width:100% }
+}
+@media(max-width:500px) {
+  .pair { grid-template-columns:1fr }
+  #path a { font-size:.84rem; padding:.3rem; gap:.3rem }
+}
+@media print {
+  @page { margin:12mm 14mm }
+  body,header,.hero,.hero p { background:white; color:black; font:10.5pt/1.28 Arial,sans-serif }
+  #parents,#observe { font-size:10pt }
+  .hero .wrap::after,nav,aside,.skip,footer,button,noscript { display:none!important }
+  .wrap,.hero .wrap { width:100%; max-width:none; padding:0 }
+  .hero h1 { color:var(--deep); max-width:none; font-size:20pt; margin-top:8pt }
+  .brand img { width:38pt; height:38pt }
+  .layout { display:block }
+  #reading section { display:block; border:0; padding:0; margin:12pt 0; box-shadow:none }
+  section h2 { font-size:16pt }
+  h2,h3,.category,legend { break-after:avoid }
+  li,p,figure,label,.pair { break-inside:avoid }
+  .pair { grid-template-columns:1fr 1fr }
+  .plate svg { height:88pt }
+  .info,.formula { padding:5pt; margin:6pt 0 }
+  li { margin-bottom:3pt }
+  section h3 { margin:7pt 0 4pt; font-size:13pt }
+  ol,ul { margin-block:5pt }
+  section p { margin-bottom:5pt }
+  .hero .identity { display:block; margin:10pt 0; font-size:10pt }
+  #plan,#observe,#predict,#analyse,#conclude { break-before:page }
+  .info,.formula { color:black; border-left:2pt solid #333; break-inside:avoid }
+  #submit input { appearance:none; width:10pt; height:10pt; border:1pt solid #222 }
+  #submit input:checked::before { content:"✓" }
+  #submit label { padding:2pt 0; line-height:1.15; font-size:10pt }
+  #submit input { flex:none; min-height:0; margin:0 }
+  #conclude,#submit { font:10pt/1.22 Arial,sans-serif }
+  #submit fieldset { padding:3pt; margin:4pt 0 }
+  #submit a { display:none }
+}

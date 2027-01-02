@@ -1,0 +1,35 @@
+@media print {
+  @page { margin:15mm }
+  body,main,#workspace,#report { background:white; color:#111; padding:0; margin:0; border:0; box-shadow:none; min-height:0 }
+  header,footer,.hero,.toolbar,.sub,#notice,#storage,.noPrint,dialog,.skip,button { display:none!important }
+  .wrap,#report,.scroll,details { width:100%; max-width:none; margin:0; overflow:visible; padding:0; box-shadow:none; border:0 }
+  #report { font:10pt/1.35 Arial,sans-serif; overflow-wrap:anywhere }
+  #report h1 { font-size:18pt; color:#a51c30; border-bottom:2pt solid }
+  #report h2 { font-size:14pt }
+  #report h3,#report h4 { font-size:11pt }
+  h1,h2,h3,h4,caption { break-after:avoid }
+  #report table { width:100%; min-width:0; table-layout:fixed; font:8pt/1.25 Arial,sans-serif; border-collapse:collapse }
+  #report :is(td,th) { padding:4pt; white-space:normal; border:1px solid #888; background:white; color:black }
+  thead { display:table-header-group }
+  tr,.group,.branch,table,figure,.population { break-inside:avoid }
+  .plot,.population { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .plot .fill0 { background:#333 }
+  .plot .fill1 { background:repeating-linear-gradient(45deg,#222 0 2px,white 2px 4px) }
+  #report p { margin:5pt 0 }
+  #report .panel { padding:0; border:none; box-shadow:none }
+  #report .track b { height:5pt }
+  #report .track small { font-size:8pt }
+  #report .group { margin:4pt 0 }
+  #report .plot { padding:5pt 0 }
+  #report .scroll { overflow:visible }
+  #report .population div { padding:3pt }
+  #report .info, #report .legend, #report .snapshot { break-inside:avoid }
+  #report details { display:block; break-inside:avoid }
+  #report .tree,#report .branch,#report .prediction { break-inside:avoid }
+  #report :is(h2,h3,h4,summary,figcaption,caption) { break-after:avoid }
+  #report .snapshot { white-space:pre-wrap; overflow-wrap:anywhere; orphans:3; widows:3 }
+  #report .track small { color:#111 }
+  #report .panel h2 { margin-top:.6rem }
+  #report summary { color:#242830; display:block; font-weight:bold; margin:5pt 0 }
+  #report summary::marker { content:"" }
+}

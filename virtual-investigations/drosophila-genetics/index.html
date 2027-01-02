@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Drosophila Genetics Laboratory | SAC Science</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../shared/styles.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="print.css">
+  <script type="module" src="workspace.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <div class="brand"><img src="../../assets/branding/sac-crest.jpg" alt="St. Andrew’s College" width="60" height="60">SAC Science</div>
+  <nav aria-label="Main"><a href="../../index.html#library">Resource library</a>
+    <a href="../drosophila-investigation-guides/index.html">Investigation Guides</a>
+    <a href="../../pre-labs/drosophila-orientation/index.html">Orientation</a><button id="help" class="secondary">Lab guide</button></nav>
+</div></header>
+<main id="main">
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">SBI3U / Genetics &nbsp; · &nbsp; Virtual investigation</div>
+    <h1>Drosophila Genetics Laboratory</h1>
+  </div></div>
+  <div class="toolbar"><div class="wrap bar">
+    <nav id="stations" aria-label="Laboratory stations"></nav>
+    <div id="clock"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="bar sub"><span id="session"></span><span id="saved" role="status"></span></div>
+    <div class="noPrint flex controls displayMode">
+      <label>Information display
+        <select id="mode" aria-describedby="modeInfo" autocomplete="off">
+          <option value="inquiry">Inquiry mode</option><option value="reference">Reference mode</option>
+        </select></label>
+      <small id="modeInfo" role="status"></small>
+    </div>
+    <dialog id="parentScope" aria-labelledby="scopeTitle">
+      <h2 id="scopeTitle">Stereomicroscope</h2>
+      <div id="parentViews" class="controls"></div>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <details id="storage"><summary>Investigation files and local saving</summary>
+      <p><strong>Before you leave</strong>, check for <strong>Saved locally</strong> and keep a private JSON backup. If saving fails, download your work before reloading.</p>
+      <p><strong>PDF · Laboratory Report</strong> communicates findings. <strong>CSV · Experimental Data</strong> supports analysis. Find both in <strong>Laboratory Report</strong>. Use <strong>JSON · Investigation Backup</strong> here to restore progress.</p>
+      <div class="flex"><button id="backup">Download investigation</button>
+      <label>Import investigation <input type="file" id="importFile" accept=".json,application/json"></label>
+      <button id="fresh" class="secondary">Start new investigation</button></div>
+      <details id="keep-work">
+        <summary>Back up your work · Export → Locate → Preserve → Confirm</summary>
+        <ol>
+          <li><strong>Export.</strong> Choose <strong>Download investigation</strong>. The JSON captures your work at that moment.</li>
+          <li><strong>Locate.</strong> Use the browser’s downloads list to find the file in its folder. Check that the download finished and the file has a date and a size above zero. A notification alone cannot confirm this.</li>
+          <li><strong>Preserve.</strong> Keep a copy in approved private storage. Keep an earlier copy too. You can keep <strong>investigation.json</strong> or use a name such as <strong>Drosophila-Inquiry-Session-02.json</strong>. Keep the .json ending.</li>
+          <li><strong>Confirm.</strong> Find the saved copy again and check you can access it. You do not need to import it to check availability.</li>
+        </ol>
+        <p>Anyone with the file can read internal genetic information and optional report details. Keep it private. Do not inspect, edit or submit it as your report. Inquiry mode is not a secure exam environment.</p>
+        <p>Back up after substantial planning and predictions, important crosses or a stretch of microscope scoring. Keep a copy at the end of each period, before changing devices or browsers, before the final report and before importing, starting over or clearing browser data.</p>
+      </details>
+      <details id="resume-help">
+        <summary>Resume or restore an investigation</summary>
+        <h3>Check the local save first</h3>
+        <p>Open the same laboratory address on the same device and browser profile. Choose <strong>Resume investigation</strong> if offered. If your records are present, continue without importing.</p>
+        <p>Autosave uses browser storage. Signing in does not sync your investigation to the cloud. Another profile or device may have different records. Clearing data, private browsing and school policies can remove local saves. Keep an independent JSON backup.</p>
+        <h3>If records are missing or incomplete</h3>
+        <ol>
+          <li>Check your profile. Avoid <strong>Start new investigation</strong>. Preserve any current work in a separate backup first.</li>
+          <li>Find the latest suitable JSON by name and date. In <strong>Import investigation</strong>, select that copy. Read <strong>Replace this investigation?</strong> and check the filename. Cancel if unsure. Replacing overwrites current work.</li>
+          <li>After restoring, check a few relevant records. Match vial and parent IDs, pedigree, offspring and classification counts. Compare written and numerical predictions, prediction history, notes or analysis settings before continuing.</li>
+        </ol>
+        <h3>If something goes wrong</h3>
+        <p><strong>Missing download?</strong> Check the downloads list and destination folder. Save another copy while the work is available. <strong>Wrong file?</strong> Cancel before replacing anything.</p>
+        <p><strong>Import rejected?</strong> Keep the original untouched. Check the file and version. <strong>Older records?</strong> Later changes are outside that backup. Look for a newer copy. Ask your teacher for help if unsure or if recovery fails. An earlier intact backup may still be usable.</p>
+      </details>
+    </details>
+    <dialog id="manage" aria-labelledby="manageTitle" aria-describedby="manageText">
+      <h2 id="manageTitle"></h2><p id="manageText"></p>
+      <form method="dialog" class="flex">
+        <button type="submit" value="cancel" class="secondary" autofocus>Cancel</button>
+        <button type="submit" value="skip" class="secondary">Continue without download</button>
+        <button type="submit" value="accept"></button>
+      </form>
+    </dialog>
+    <dialog id="advanceDialog" aria-labelledby="advanceTitle" aria-describedby="warning"><h2 id="advanceTitle">Ready to mate</h2><p id="warning"></p>
+      <button id="returnBench">Return to breeding vials</button> <button id="anyway" class="secondary">Advance time anyway</button></dialog>
+    <dialog id="resume" aria-labelledby="resumeTitle"><h2 id="resumeTitle">Saved investigation</h2>
+      <p id="resumeInfo"></p><button id="continueLab">Resume investigation</button>
+      <button id="resetLab" class="secondary">Start new investigation</button></dialog>
+    <div role="status" id="notice"></div>
+    <div id="workspace" class="controls"><p class="info">Open this activity through the local preview server with JavaScript enabled. See the project README for instructions.</p></div>
+  </div>
+</main>
+<footer><div class="wrap bar"><strong>SAC Science</strong> St. Andrew’s College · Science Department</div></footer>
+<dialog id="guide" aria-labelledby="guideHeading">
+  <h2 id="guideHeading">Lab guide</h2>
+  <p>Compare traits in <i>Drosophila melanogaster</i>. Use Inquiry mode to investigate observable traits. Reference mode reveals stock genetics with teacher direction.</p>
+  <ol>
+    <li>Use Planning to draft your investigation. Save a cross prediction and a distribution for each vial before viewing its offspring.</li>
+    <li>Choose two reference adults in the Stock Centre. Add one mature virgin female and one mature male to an open vial.</li>
+    <li>In Breeding vials, establish the cross and remove the parents to separate holding spaces. Separate parents before adult offspring emerge to prevent mixed generations, unintended mating and inaccurate counts. Only an explicit cross causes mating. A female cannot mate again in this model.</li>
+    <li>Advance the shared clock. At 25 °C adults emerge around day 9. They can breed 24 hours after their own emergence. Losses remain part of the original batch.</li>
+    <li>In the stereomicroscope, compare abdominal bands, tip shape and front feet. Use physical cues if colour is hard to distinguish. Record each fly once. You can revise your entries.</li>
+    <li>Transfer selected offspring into a fresh vial. The notebook keeps the original cohort together. Write your observations before leaving this tab.</li>
+    <li>In Data Analysis, group your observations and compare vials. Choose the same traits in the same order as your prediction. Use the numerical table to check the graph. Write your interpretation before closing this tab.</li>
+  </ol>
+  <p>Stock parents (P₁) produce the first filial generation (F₁). Cross two F₁ flies from that vial for F₂, the second filial generation. Repeat with F₂ siblings for F₃. For other pairings, follow parent IDs and original vials. Pedigree depth counts steps along the longest ancestral path.</p>
+  <p>Virgin females progress from awaiting maturity to sexually mature. Males also need time to mature. For unidentified offspring only maturity is shown until mating.</p>
+  <p>Illustrations and stage timings are simplified. A crossed mark indicates a structure the model cannot reliably depict. Record “Cannot score” as an observation status. Whole-batch counts include adults transferred elsewhere. Use fictional labels only.</p>
+  <form method="dialog"><button>Return to lab</button></form>
+</dialog>
+</body></html>

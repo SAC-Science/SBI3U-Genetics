@@ -2,7 +2,11 @@
 
 [Genetics Resource Library](../index.html)
 
-Complete the corresponding pre-laboratory activity before attending your scheduled laboratory investigation. Open either index.html directly or through the library. Both pages use relative paths and keep work in the current tab. Print or save as PDF before leaving. Student name and date lines are for completion on the report only.
+Complete the corresponding pre-laboratory activity before beginning your scheduled laboratory investigation. Open the activities through the resource library. The blood and pigeon activities support printable reports. The fruit fly orientation is formative and retains no scores.
+
+## Lab — Drosophila Genetics
+
+Allow 20–30 minutes for [Drosophila Laboratory Orientation](drosophila-orientation/index.html). Use the local preview server or a static website to load the JavaScript modules. After 14 readiness questions, review the competency list and choose the laboratory or library. Opening the laboratory preserves its existing resume prompt.
 
 ## Lab — All About Blood
 

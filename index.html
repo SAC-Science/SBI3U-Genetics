@@ -4,12 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Genetics resource library | SAC Science</title>
+  <link rel="icon" href="assets/branding/sac-crest.jpg">
   <link rel="stylesheet" href="shared/styles.css">
   <style>
+    .labs .copy .button { margin-top:auto }
     .resources + .resources { margin-top:2rem }
     fieldset:has([value="1"]:checked) .resources:not(.simulations),
     fieldset:has([value="2"]:checked) .resources:not(.labs),
     fieldset:has([value="3"]:checked) .resources:not(.investigations) { display:none }
+  .shortcuts { display:flex; flex-wrap:wrap; gap:.25rem 1rem; margin-top:.65rem }
+    .shortcuts a { padding-block:.45rem }
+    .investigations .button { white-space:normal; max-width:100% }
   </style>
 </head>
 <body>
@@ -68,7 +73,7 @@
           </div>
           <div class="copy">
             <div class="category">Interactive Simulation 03</div>
-            <h3>ABO Blood Group Inheritance</h3>
+            <h3>ABO Blood Type Inheritance</h3>
             <p>Predict blood types and use virtual blood typing to investigate a fictional case.</p>
             <a class="button" href="simulations/abo-blood-group-inheritance/index.html">Explore ABO inheritance</a>
           </div>
@@ -93,7 +98,7 @@
       </div></section>
       <section class="resources labs" id="pre-labs">
       <h2>Pre-Laboratory Activities</h2>
-      <p>Complete the corresponding pre-laboratory activity before attending your scheduled laboratory investigation.</p>
+      <p>Complete the corresponding pre-laboratory activity before beginning your scheduled laboratory investigation.</p>
       <div class="cards">
         <article class="panel" data-type="2">
           <div class="art" style="--tint:#f8e7eb">
@@ -113,9 +118,45 @@
             <a class="button" href="pre-labs/pigeon-breeder/index.html">Start pre-lab</a>
           </div>
         </article>
+        <article class="panel" data-type="2">
+          <div class="art" style="--tint:#e5f0ed">
+            <img src="pre-labs/drosophila-orientation/fruit-fly.svg" alt="Adult fruit fly viewed from above" width="115" height="115">
+          </div>
+          <div class="copy"><div class="category">LAB — DROSOPHILA GENETICS</div>
+            <h3>Drosophila Laboratory Orientation</h3>
+            <p>Explore fruit fly development, distinguish males and females, identify mutant phenotypes, and practise the experimental techniques required to investigate genetic inheritance.</p>
+            <p>20–30 minutes</p>
+            <a class="button" href="pre-labs/drosophila-orientation/index.html">Start pre-lab</a>
+          </div>
+        </article>
       </div></section>
       <section class="resources investigations"><h2>Virtual Investigations</h2>
       <div class="cards">
+        <article class="panel" data-type="3">
+          <div class="art" style="--tint:#e5f0ed">
+            <img src="virtual-investigations/drosophila-wing-morphology/wings.svg" alt="Normal and vestigial wings compared from above" width="212" height="115" style="max-width:100%">
+          </div>
+          <div class="copy"><div class="category">Virtual Investigation</div>
+            <h3>Drosophila Genetics Laboratory</h3>
+            <p>Design controlled breeding experiments, examine offspring using a virtual stereomicroscope and investigate patterns of genetic inheritance.</p>
+            <a class="button" href="virtual-investigations/drosophila-genetics/index.html">Open Laboratory</a>
+          </div>
+        </article>
+        <article class="panel" data-type="3">
+          <div class="art" style="--tint:#e7eff8">
+            <img src="virtual-investigations/drosophila-independent-inquiry/specimens.svg" alt="Fruit flies with contrasting eye, body and wing appearances" width="260" height="115" style="max-width:100%">
+          </div>
+          <div class="copy"><div class="category">Virtual Investigation</div>
+            <h3>Drosophila Investigation Guides</h3>
+            <p>Explore guided investigations, independent scientific inquiry and optional enrichment activities using the Drosophila Genetics Laboratory.</p>
+            <a class="button" href="virtual-investigations/drosophila-investigation-guides/index.html">Explore Investigations</a>
+            <div class="shortcuts">
+              <a href="virtual-investigations/drosophila-wing-morphology/index.html">Guided investigation</a>
+              <a href="virtual-investigations/drosophila-independent-inquiry/index.html">Independent inquiry</a>
+              <a href="virtual-investigations/drosophila-enrichment/index.html">Optional enrichment</a>
+            </div>
+          </div>
+        </article>
         <article class="panel" data-type="3">
           <div class="art" style="--tint:#edeafa">
             <svg aria-hidden="true" viewBox="-125 -60 250 120"><g transform="translate(-25 0)" stroke="#336799" stroke-linecap="round" stroke-width="15"><path d="M-15 -35L15 35M15 -35L-15 35"/><path stroke="#ac4668" d="M10 24L15 35"/></g><g transform="translate(25 0)" stroke="#ac4668" stroke-linecap="round" stroke-width="15"><path d="M-15 -35L15 35M15 -35L-15 35"/><path stroke="#336799" d="M-10 24L-15 35"/></g></svg>

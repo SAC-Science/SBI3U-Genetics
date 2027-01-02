@@ -1,0 +1,69 @@
+/* Print only. The guided investigation stylesheet supplies the page margins,
+   body typography, section visibility and suppression of screen controls. */
+@page {
+  @bottom-center {
+    font: 9pt Arial, sans-serif;
+    color: #424850;
+  }
+}
+.hero .wrap { padding: 0; position: static }
+/* Do not print the active screen heading's keyboard focus ring. */
+:focus-visible { outline: none !important; box-shadow: none !important }
+.hero p { max-width: none; margin: 4pt 0 }
+.hero .eyebrow::before {
+  content: "SBI3U · Drosophila Genetics ·";
+  width: auto;
+  height: auto;
+  background: none;
+}
+.hero .eyebrow, .category { color: var(--deep); font-size: 9pt; margin: 4pt 0 }
+.hero .identity { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14pt; margin: 14pt 0 9pt }
+.identity span { display: flex; gap: 5pt }
+.identity span::after { content: ""; flex: 1; border-bottom: 1px solid }
+.hero .print-note { display: block; font-size: 9.5pt; color: var(--ink) }
+section h2, section h3 { color: var(--night); margin-bottom: 5pt }
+figure { margin: 6pt 0; text-align: center }
+figure .art { padding: 3pt 12% }
+figure .art svg { height: 88pt }
+figcaption { font-size: 10pt; text-align: center; color: var(--ink) }
+.scroll { overflow: visible; break-inside: avoid }
+table, tr, details { break-inside: avoid }
+thead { display: table-header-group }
+th, td { padding: 5pt; border: 1px solid #687481 }
+summary { list-style: none; font-weight: bold }
+#experiment { line-height: 1.22 }
+#experiment li { margin-bottom: 2pt }
+#experiment p { margin-bottom: 4pt }
+#experiment p:has(+ .info) { break-after: avoid }
+#reading #analysis { break-before: page }
+#analysis details { break-after: avoid }
+
+/* Shared by all five investigations. The original URL remains stable. */
+/* Name the page at the root. An empty box before body must not start
+   an unnamed page and force a page break at the investigation. */
+:root { page: guide01 }
+@page guide01 {
+  @bottom-center { content: "SAC Science  ·  Enrichment 01  ·  " counter(page) " / " counter(pages) }
+}
+:root:has(> body.guide02) { page: guide02 }
+@page guide02 {
+  @bottom-center { content: "SAC Science  ·  Enrichment 02  ·  " counter(page) " / " counter(pages) }
+}
+:root:has(> body.guide03) { page: guide03 }
+@page guide03 {
+  @bottom-center { content: "SAC Science  ·  Enrichment 03  ·  " counter(page) " / " counter(pages) }
+}
+:root:has(> body.guide04) { page: guide04 }
+@page guide04 {
+  @bottom-center { content: "SAC Science  ·  Enrichment 04  ·  " counter(page) " / " counter(pages) }
+}
+:root:has(> body.guide05) { page: guide05 }
+@page guide05 {
+  @bottom-center { content: "SAC Science  ·  Enrichment 05  ·  " counter(page) " / " counter(pages) }
+}
+
+/* Give the longer record tables space before the next instruction. */
+:is(.guide02,.guide03,.guide04,.guide05) .scroll { margin-bottom: 6pt }
+:is(.guide02,.guide03,.guide04,.guide05) #extension { break-inside: avoid }
+.guide04 #reading #analysis { break-before: auto }
+.guide05 figure img { max-height: 88pt; object-fit: contain }

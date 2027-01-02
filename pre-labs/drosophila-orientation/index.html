@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drosophila Laboratory Orientation | SAC Science</title>
+  <link rel="icon" href="../../assets/branding/sac-crest.jpg">
+  <link rel="stylesheet" href="../../shared/styles.css">
+  <link rel="stylesheet" href="orientation.css">
+  <script type="module" src="orientation.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <div class="brand"><img src="../../assets/branding/sac-crest.jpg" alt="St. Andrew’s College" width="68" height="68">SAC Science</div>
+  <nav aria-label="Main"><a href="../../index.html#library">Resource library</a><a href="#check">Readiness check</a></nav>
+</div></header>
+<main id="main">
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">SBI3U / Genetics · Pre-laboratory activity</div>
+    <h1>Drosophila Laboratory Orientation</h1>
+    <p>How can you tell an unexpected result from a mistake in your experiment?</p>
+  </div></div>
+  <noscript>Enable JavaScript to examine specimens and complete the activities.</noscript>
+  <div class="wrap stack">
+    <nav class="panel" aria-label="Orientation sections">
+      <a href="#meet">1. Fruit flies</a><a href="#cycle">2. Life cycle</a><a href="#sex">3. Sex identification</a>
+      <a href="#traits">4. Traits</a><a href="#cross">5. Crosses</a><a href="#family">6. Generations</a>
+      <a href="#evidence">7. Evidence</a><a href="#check">8. Readiness</a>
+    </nav>
+    <section class="panel" id="meet">
+      <div class="kicker">01 / Model organisms · 20–30 minutes for all eight sections</div>
+      <h2>Meet <i>Drosophila melanogaster</i></h2>
+      <div class="pair">
+        <div><p>Imagine following three generations of an animal in a single school term. The common fruit fly makes that possible. At 25 °C an adult can emerge about nine days after an egg is laid.</p>
+          <p>Many offspring fit in small vials with a simple food medium. Visible differences in eyes, wings, body colour and bristles let you compare individuals with a stereomicroscope. A typical body cell contains <strong>four pairs of chromosomes</strong>, eight in total.</p>
+          <p>In the early 1900s, Thomas Hunt Morgan and his colleagues used flies to show how genes are carried on chromosomes. Scientists still use flies to study how genes guide development and how changes in cells contribute to disease.</p>
+        </div>
+        <figure><div id="intro" class="plate"></div><figcaption>Adult fruit fly · dorsal view (from above). Find the eyes, thorax and banded abdomen.</figcaption></figure>
+      </div>
+      <p class="info">Your goal is to select parents, recognize visible traits and keep reliable records. The specimens here are practice examples. Nothing is saved or read from your laboratory. Reloading resets this orientation.</p>
+    </section>
+    <section class="panel" id="cycle">
+      <div class="kicker">02 / Development</div><h2>Follow one generation at 25 °C</h2>
+      <p>Select each stage to explore the virtual timeline. Times are approximate. Individuals develop at different rates, so neighbouring stages can overlap in a vial.</p>
+      <div id="timeline" class="grid" role="group" aria-label="Developmental stages"></div>
+      <p class="info" id="stage" aria-live="polite"></p>
+      <p><strong>Adult emergence</strong>, also known as <em>eclosion</em>, occurs when the adult fly leaves the pupal case. <strong>Sexual maturity</strong> refers to the individual's readiness to reproduce. The laboratory requires 24 hours after each adult emerges before breeding. This is a simplified rule. Real maturation times vary. Mature adults can produce the eggs of the next generation.</p>
+      <div id="order"></div>
+    </section>
+    <section class="panel" id="sex">
+      <div class="kicker">03 / Sexual dimorphism</div><h2>Look beyond body size</h2>
+      <p>Females are often larger, but sizes overlap. Nutrition and development affect size. The illustrations use a common viewing scale for comparison. Look at the abdomen tip, then inspect the front legs.</p>
+      <div class="pair" id="sexGuide"></div>
+      <p>Male <strong>sex combs</strong> are rows of stout teeth on the front legs. They give you a second anatomical clue when body pigmentation makes bands hard to see. Check that the leg is in view before deciding a comb is absent.</p>
+      <div id="identify"></div>
+    </section>
+    <section class="panel" id="traits">
+      <div class="kicker">04 / Phenotypes</div><h2>Compare visible characteristics</h2>
+      <p>A <strong>phenotype</strong> is an observable characteristic. Wild type is our reference appearance. A mutant phenotype differs from that reference. Describe what you see before suggesting how a trait might be inherited.</p>
+      <div id="features" role="group" aria-label="Choose a characteristic"></div>
+      <div id="atlas" aria-live="polite"></div>
+      <p class="info">Some combinations are hard to distinguish. A crossed mark in the virtual lab means the structure cannot be shown reliably. Choose <strong>Cannot score</strong> for that observation and record the other traits. This describes the limits of the evidence, not another inherited trait.</p>
+      <div id="recognize"></div>
+    </section>
+    <section class="panel" id="cross">
+      <div class="kicker">05 / Experimental design</div><h2>Establish a controlled cross</h2>
+      <ol class="steps">
+        <li>Select parental specimens that address your question. Save a prediction before seeing offspring.</li>
+        <li>Isolate each individual in holding and record its specimen ID.</li>
+        <li>Confirm sexual maturity and select a virgin female. A previously mated female can store sperm, making the father of later offspring uncertain.</li>
+        <li>Transfer the selected female and male into one open breeding vial.</li>
+        <li>Select <strong>Establish cross</strong>. “Ready to mate” means the pair is eligible. Advancing the clock alone will not start a cross.</li>
+        <li>Allow the offspring to develop. Advance the clock in short steps.</li>
+        <li>Remove both parents before any adults emerge. This avoids mixing generations, unintended mating and errors in offspring counts.</li>
+        <li>Examine each adult under the stereomicroscope and record its characteristics.</li>
+        <li>Select suitable individuals for subsequent crosses. Keep their IDs and original vial records.</li>
+      </ol>
+      <p>The model represents a successful mating and a batch of fertilizations in one action. In living flies, courtship, mating and egg laying occur over time. The model tracks generations separately even if you remove parents late.</p>
+      <div id="procedure"></div>
+    </section>
+    <section class="panel" id="family">
+      <div class="kicker">06 / Pedigrees</div><h2>Trace parents, not vial numbers</h2>
+      <p>P₁ names the starting parents. Their offspring form the first filial generation (F₁). Crossing two F₁ siblings produces F₂. Repeating this with F₂ siblings produces F₃.</p>
+      <div class="lineage" aria-label="Example family history">
+        <div>P₁ parents<br>IDs 01 × 02</div><div>V1 · F₁ siblings<br>IDs 14 × 23</div><div>V3 · F₂ siblings<br>IDs 61 × 70</div><div>V4 · F₃<br>offspring</div>
+      </div>
+      <p>Where is V2? Another pair could be producing a separate F₁ in V2 at the same time. The vial number identifies a container. Parentage determines the generation.</p>
+      <div class="examples">
+        <p><strong>Reciprocal crosses</strong><br>A female × B male → V1<br>B female × A male → V2<br>Exchange which line supplies each sex.</p>
+        <p><strong>Backcross</strong><br>F₁ individual × original parental line → V5<br>Return to a parent or its line.</p>
+        <p><strong>Test cross</strong><br>Unknown individual × homozygous recessive tester → V6<br>Use offspring evidence to investigate an unknown genotype under simple dominance.</p>
+      </div>
+      <p>A backcross can also be a test cross if it uses the appropriate tester. For unrelated or mixed lineages, record the actual parents instead of guessing a filial label.</p>
+      <div id="pedigree"></div>
+    </section>
+    <section class="panel" id="evidence">
+      <div class="kicker">07 / Data quality</div><h2>Build a reliable sample</h2>
+      <p>Record the expected frequency (your prediction) before examining offspring. Classify each adult independently.</p>
+      <p class="info"><strong>Observed frequency (%) = (Number exhibiting the phenotype ÷ Number scored for the characteristic) × 100</strong></p>
+      <p>Start with all fertilizations. Count how many offspring reached adulthood, then how many adults have a record. For the denominator, use only the recorded adults you could score for the selected characteristic. An adult with unscorable wings can still contribute to the eye-colour count.</p>
+      <p>A small random sample can vary considerably by chance. Larger samples usually reduce sampling variation. They cannot fix <strong>sampling bias</strong>, such as examining only the easiest flies to identify. Early counts may miss slower developers.</p>
+      <p>Keep each ID in its original cohort, even after transfer. Update a record when you find an observation error. Keep unexpected findings and discuss them, even when they disagree with your prediction.</p>
+      <div class="info"><strong>Notebook example</strong><br>Of 20 fertilizations, 2 are still developing and 18 reached adulthood. Four adults are unclassified. Of the 14 recorded adults, two have unscorable wings but all have eye observations. Which denominator would you use for each trait?</div>
+      <div id="audit"></div>
+      <h3>Keeping your work in the laboratory</h3>
+      <p>The laboratory saves locally in your browser. Before leaving, use <strong>Investigation files and local saving</strong> to download a private JSON backup and check the file in its folder. Next time, resume and check your vials first. Protect current work before importing a backup if records are missing.</p>
+      <p>For later investigations, a PDF communicates findings and optional CSV files support analysis. JSON restores progress. No file submission is needed for this orientation.</p>
+    </section>
+    <section class="panel" id="check">
+      <div class="kicker">08 / Independent practice</div><h2>Laboratory readiness check</h2>
+      <p>Work through 14 questions. Check your reasoning, retry a question or revisit a section at any time. No marks are submitted.</p>
+      <div id="readiness"></div>
+      <div id="completion" class="objectives" hidden>
+        <h3 tabindex="-1">Ready for the laboratory?</h3>
+        <p>Before beginning your investigation, ensure that you can:</p>
+        <ul>
+          <li>Identify the four developmental stages.</li>
+          <li>Distinguish male and female fruit flies using anatomical evidence.</li>
+          <li>Recognize reference and mutant phenotypes.</li>
+          <li>Establish a controlled genetic cross.</li>
+          <li>Explain the importance of virgin females and parental removal.</li>
+          <li>Distinguish parental and filial generations.</li>
+          <li>Collect and interpret reliable experimental evidence.</li>
+        </ul>
+        <nav aria-label="After orientation">
+          <a class="button" href="../../virtual-investigations/drosophila-genetics/index.html">Launch Drosophila Genetics Laboratory</a>
+          <a href="../../index.html#library">Return to Resource Library</a>
+        </nav>
+      </div>
+    </section>
+    <a href="#meet">Return to the start ↑</a>
+  </div>
+</main>
+<footer><div class="wrap bar"><strong>SAC Science</strong> St. Andrew’s College · Science Department</div></footer>
+</body></html>

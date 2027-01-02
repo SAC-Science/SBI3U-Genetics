@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapping Genes in Drosophila | SAC Science</title>
+  <link rel="icon" href="../../../assets/branding/sac-crest.jpg">
+  <link rel="stylesheet" href="../../../shared/styles.css">
+  <link rel="stylesheet" href="../../drosophila-wing-morphology/guide.css">
+  <link rel="stylesheet" href="../enrichment.css">
+  <link rel="stylesheet" href="../parental-sex/print.css" media="print">
+  <script defer src="../parental-sex/print.js"></script>
+  <script type="module" src="../enrichment.mjs"></script>
+</head>
+<body class="guide05">
+<a class="skip" href="#reading">Skip to instructions</a>
+<header><div class="wrap bar">
+  <div class="brand"><img src="../../../assets/branding/sac-crest.jpg" alt="St. Andrew’s College" width="64" height="64">SAC Science</div>
+  <nav aria-label="Resources">
+    <a href="../../../index.html#library">Resource library</a>
+    <a href="../index.html">Enrichment collection</a>
+    <button type="button" class="secondary" id="print">Print Investigation Guide</button>
+    <a class="button" href="../../drosophila-genetics/index.html" target="_blank" rel="noopener">Open laboratory ↗<span class="sr"> (new tab)</span></a>
+  </nav>
+</div></header>
+<main>
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">ADVANCED ENRICHMENT — GENETICS</div>
+    <h1>Mapping Genes in Drosophila</h1>
+    <p>Use experimental breeding evidence to estimate genetic distances and evaluate the limitations of genetic maps.</p>
+    <p><strong>Investigation 05</strong> · Advanced · 90–120 minutes (provisional)</p>
+    <div class="identity">
+      <span>Name</span><span>Class</span><span>Date</span>
+    </div>
+    <p class="print-note" hidden>Use the labelled online investigation to check marker colours and map labels when printing in greyscale. Record your experimental work in the Drosophila Genetics Laboratory.</p>
+  </div></div>
+  <div class="wrap layout">
+    <aside class="panel">
+      <h2>Investigation pathway</h2>
+      <nav id="path" aria-label="Investigation sections">
+        <a href="#phenomenon"><span>1</span>Scientific Phenomenon</a>
+        <a href="#question"><span>2</span>Research Question</a>
+        <a href="#hypothesis"><span>3</span>Initial Hypothesis</a>
+        <a href="#design"><span>4</span>Experimental Design</a>
+        <a href="#models"><span>5</span>Inheritance Models and Predictions</a>
+        <a href="#experiment"><span>6</span>Experimental Investigation</a>
+        <a href="#analysis"><span>7</span>Evidence Analysis</a>
+        <a href="#explanation"><span>8</span>Scientific Explanation</a>
+        <a href="#extension"><span>9</span>Extension Challenge</a>
+      </nav>
+      <small>Revisit any section as evidence changes your thinking.</small>
+    </aside>
+    <div id="reading" tabindex="-1">
+      <section id="phenomenon" class="panel">
+        <div class="category">Section 1 of 9</div>
+        <h2>Scientific Phenomenon</h2>
+        <p>Two genes can travel together on a chromosome. During meiosis, an exchange between homologous chromosomes can change which alleles travel together. Could counting those changes in offspring tell us how far apart the genes are?</p>
+        <figure>
+          <div class="art" data-view="features">
+            <img src="../linkage-map.svg" width="168" height="120" style="width:100%;height:auto" alt="Conceptual map showing unequal genetic intervals between generic loci A, B and C">
+          </div>
+          <figcaption>The fly illustrates an observable marker. The schematic shows how genetic intervals can differ. Its letters are hypothetical. They give no locations or experimental results for these flies.</figcaption>
+        </figure>
+        <p>You will investigate one interval using two visible markers, eye colour and body colour. A genetic map describes distances inferred from inheritance. Physical distance measures the length of DNA in base pairs.</p>
+        <p class="info"><strong>Reflect</strong> · What would have to be true for an offspring’s appearance to reveal an exchange between markers?</p>
+      </section>
+      <section id="question" class="panel">
+        <div class="category">Section 2 of 9</div>
+        <h2>Research Question</h2>
+        <p><strong>How can recombination frequencies obtained through controlled breeding experiments be used to estimate genetic distances between genes in <i>Drosophila melanogaster</i>, and what limitations affect the reliability of these estimates?</strong></p>
+        <p>Record the question in <strong>Planning</strong>. You may refine its wording while keeping both estimation and reliability in view. Identify the parental records, paired offspring observations, counts and comparisons needed to answer it.</p>
+        <p class="info"><strong>Reflect</strong> · Why might counts of eye colour alone be insufficient to estimate this interval?</p>
+      </section>
+      <section id="hypothesis" class="panel">
+        <div class="category">Section 3 of 9</div>
+        <h2>Initial Hypothesis</h2>
+        <p>Propose a relationship between the separation of two genes and the chance that a gamete carries a new combination of alleles. Explain your reasoning using chromosome pairing, crossing over during meiosis and fertilization.</p>
+        <p>Record your hypothesis and scientific rationale in <strong>Planning</strong>. Consider another explanation for the combinations you might see. Identify evidence that could distinguish the explanations.</p>
+        <p class="info"><strong>Reflect</strong> · Which part of your explanation could you test directly with offspring counts?</p>
+      </section>
+      <section id="design" class="panel">
+        <div class="category">Section 4 of 9</div>
+        <h2>Experimental Design</h2>
+        <h3>Stage A · Generate an informative F₁ population</h3>
+        <p>Choose a Wild type adult and an opposite-sex adult from the Sepia eyes and ebony body double-mutant stock. Plan how to obtain an F₁ female heterozygous at both markers. Explain how the parents’ origins help you track the allele combinations she inherited.</p>
+        <h3>Stage B · Test one interval</h3>
+        <p>Choose an eligible, mature virgin F₁ female and a fresh male tester from the double-mutant stock. Justify your cross direction and tester choice. What must you assume about his contribution to infer which alleles the female passed on?</p>
+        <p>Identify the parental combination you control, the dependent measurements and the conditions you keep constant. Explain how you will verify parental eligibility, preserve IDs and classify both markers consistently. You are estimating one interval. You are not varying the positions of the genes.</p>
+        <h3>Choose the cohort sizes</h3>
+        <p>Consider <strong>10 fertilizations in A and 50 in B</strong>. A supplies breeding candidates. The larger test cohort gives less frequent combinations more opportunities to appear. Allow time for five scores per adult. Justify your own sizes before starting.</p>
+        <p>Set a selection rule before observing results. If no eligible female is available, check maturity first. If necessary, repeat A in a new vial with a fresh eligible pair. Keep every vial record. Never replace a cross because of its outcome.</p>
+        <p class="info"><strong>Reflect</strong> · How would a mistaken parental ID affect your interpretation of a test-cross offspring?</p>
+      </section>
+      <section id="models" class="panel">
+        <div class="category">Section 5 of 9</div>
+        <h2>Inheritance Models and Predictions</h2>
+        <h3>Trace each chromosome copy</h3>
+        <p>Define your allele symbols and justify dominance and stock assumptions. Propose parental genotypes, draw their homologous chromosomes and model Stage A gametes and offspring. Show which alleles an F₁ female could have received together from each parent.</p>
+        <p>Draw the test cross. Use your pedigree and proposed tester contribution to predict which offspring combinations preserve an inherited pairing (parental) and which show a new pairing (recombinant). Record your assignments before seeing the counts.</p>
+        <h3>Compare two models</h3>
+        <ul>
+          <li><strong>Independent assortment.</strong> Use the separate allele probabilities to predict joint gamete and offspring distributions.</li>
+          <li><strong>Linked inheritance.</strong> Propose a hypothetical recombination frequency or range. Justify it and explain how you distribute probability among the possible gametes. Translate these into offspring phenotypes.</li>
+        </ul>
+        <p>For both stages, record your diagrams, written predictions and complete numerical distributions. Explain what would distinguish the models. If proposing a range, preserve it and identify one distribution for numerical entry.</p>
+        <h3>Save before observing</h3>
+        <p>In <strong>Planning</strong>, select the correct Primary vial. Record your models and choose <strong>Save cross prediction</strong>. Set <strong>Characteristic</strong> to Eye colour and <strong>Group also by</strong> to Body colour. Enter one joint distribution across all categories using ratio parts or percentages totalling 100. Choose <strong>Save distribution</strong>.</p>
+        <p>The latest distribution for each vial and grouping is active. Label that model and retain both originals separately. Verify both entries in Prediction history before viewing each cohort, ideally before establishing each cross. Date and justify later revisions as exploratory.</p>
+        <p class="info"><strong>Reflect</strong> · Which assumptions must be recorded now to prevent the observed counts from deciding your model for you?</p>
+      </section>
+      <section id="experiment" class="panel">
+        <div class="category">Section 6 of 9</div>
+        <h2>Experimental Investigation</h2>
+        <p>Use <strong>Inquiry mode</strong> unless directed otherwise. Reuse your laboratory tab. Choose <strong>Download investigation</strong> for a JSON backup before starting fresh.</p>
+        <a class="button" href="../../drosophila-genetics/index.html" target="_blank" rel="noopener">Open laboratory ↗<span class="sr"> (new tab)</span></a>
+        <h3>Prepare the two vials</h3>
+        <p>In <strong>Breeding vials</strong>, use <strong>Create vial</strong> as needed. Reserve separate empty vials for A and B. In the Stock Centre send the Stage A pair to <strong>Individual holding</strong>. In Breeding vials select each held ID and choose <strong>Examine parent</strong>. Use the stereomicroscope to check sex, eye colour and body colour.</p>
+        <p>In <strong>Notebook</strong>, select the appropriate Vial record. For every parent record the original ID, stock or origin vial, generation, sex, observed phenotypes, maturity and female virginity. Link each parent to its destination vial.</p>
+        <h3>Run this procedure for each stage</h3>
+        <ol>
+          <li>Verify the written prediction and saved Eye colour / Body colour distribution for this vial. Select the vial and use <strong>Transfer</strong> for each held parent. Confirm the IDs, one mature virgin female and one mature male.</li>
+          <li>Set Fertilizations and choose <strong>Establish cross</strong>. Choose <strong>Remove parents</strong> before advancing time. Monitor the shared incubator until no eggs, larvae or pupae remain. Record fertilizations, losses and adults.</li>
+          <li>Check Prediction history again before choosing <strong>Examine offspring</strong>. Confirm Origin vial. Examine each survivor individually. Use the head view for eye colour and the dorsal view for body colour. Check both on the same ID.</li>
+          <li>Classify sex, eye colour, wings, body colour and bristles. Choose <strong>Record specimen</strong> once per ID. Document uncertain scores. Reconcile each vial using Section 7.</li>
+        </ol>
+        <h3>Carry the pedigree into Stage B</h3>
+        <p>After scoring A, select your F₁ female by ID under her Origin vial. Set Destination to <strong>Individual holding</strong> and choose <strong>Transfer</strong>. Record the move. Keep her isolated and confirm she has never been used in a mating. Only deliberate crosses initiate mating in this laboratory.</p>
+        <p>Wait at least 24 simulated hours after her own emergence and check for <strong>Sexually mature</strong>. Obtain the double-mutant male from the Stock Centre, examine him in holding and record his ID. Repeat the full procedure for B. Check both vial histories and download a final JSON backup.</p>
+        <p class="info"><strong>Reflect</strong> · Which records link a test-cross offspring to the two flies that produced its mother?</p>
+      </section>
+      <section id="analysis" class="panel">
+        <div class="category">Section 7 of 9</div>
+        <h2>Evidence Analysis</h2>
+        <h3>Reconcile the vials</h3>
+        <p>Copy the tables. Once development ends, fertilizations = surviving adults + biological losses. Surviving adults = classified adults + unclassified adults. Missing classifications are not biological losses. Count transferred adults in their original cohort.</p>
+        <div class="scroll" role="region" aria-label="Population accounting" tabindex="0">
+          <table>
+            <caption>Population accounting</caption>
+            <thead><tr><th scope="col">Record</th><th scope="col">Stage A</th><th scope="col">Stage B</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Vial ID</th><td></td><td></td></tr>
+              <tr><th scope="row">Fertilizations</th><td></td><td></td></tr>
+              <tr><th scope="row">Biological losses</th><td></td><td></td></tr>
+              <tr><th scope="row">Surviving adults</th><td></td><td></td></tr>
+              <tr><th scope="row">Classified adults</th><td></td><td></td></tr>
+              <tr><th scope="row">Unclassified adults</th><td></td><td></td></tr>
+              <tr><th scope="row">Both traits scored</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Repeat the pedigree table for each pair. Connect the Stage B female to her parents by ID.</p>
+        <div class="scroll" role="region" aria-label="Pedigree · vial ___" tabindex="0">
+          <table>
+            <caption>Pedigree · vial ___</caption>
+            <thead><tr><th scope="col">Record</th><th scope="col">Female</th><th scope="col">Male</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Original ID</th><td></td><td></td></tr>
+              <tr><th scope="row">Stock or origin vial</th><td></td><td></td></tr>
+              <tr><th scope="row">Generation</th><td></td><td></td></tr>
+              <tr><th scope="row">Parent IDs if known</th><td></td><td></td></tr>
+              <tr><th scope="row">Eye and body colour</th><td></td><td></td></tr>
+              <tr><th scope="row">Eligibility</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Count paired observations</h3>
+        <p>In <strong>Data Analysis</strong> select B as Primary vial, Eye colour under Characteristic and Body colour under Group also by. Check A separately. Count each scored adult once. Add rows for any other combinations.</p>
+        <div class="scroll" role="region" aria-label="Eye colour and body colour counts" tabindex="0">
+          <table>
+            <caption>Eye colour and body colour counts</caption>
+            <thead><tr><th scope="col">Record</th><th scope="col">Stage A</th><th scope="col">Stage B</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Red / Tan</th><td></td><td></td></tr>
+              <tr><th scope="row">Red / Ebony</th><td></td><td></td></tr>
+              <tr><th scope="row">Sepia / Tan</th><td></td><td></td></tr>
+              <tr><th scope="row">Sepia / Ebony</th><td></td><td></td></tr>
+              <tr><th scope="row">Other · specify</th><td></td><td></td></tr>
+              <tr><th scope="row">Total scored for both</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Decide which offspring are informative</h3>
+        <p>Open <strong>Optional · Linkage and recombination</strong> for B. Use this tool for your mapping analysis. Can each phenotype identify a gamete from the F₁ female? Justify your suitability decision. If uncertain, explain what is missing. Choose <strong>Yes</strong> only if the cross is suitable.</p>
+        <p>Use your pedigree and tester model to choose <strong>Parental</strong>, <strong>Recombinant</strong> or <strong>Uninformative</strong> for every observed category. Include predicted parental and recombinant categories even when their count is zero. The largest counts do not define the parental combinations.</p>
+        <div class="scroll" role="region" aria-label="Stage B assignments · add rows as needed" tabindex="0">
+          <table>
+            <caption>Stage B assignments · add rows as needed</caption>
+            <thead><tr><th scope="col">Record</th><th scope="col">Count</th><th scope="col">Role and reason</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Red / Tan</th><td></td><td></td></tr>
+              <tr><th scope="row">Red / Ebony</th><td></td><td></td></tr>
+              <tr><th scope="row">Sepia / Tan</th><td></td><td></td></tr>
+              <tr><th scope="row">Sepia / Ebony</th><td></td><td></td></tr>
+              <tr><th scope="row">Other · specify</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Document every exclusion and its biological justification. Keep unexpected evidence. Reconcile your joint total with parental, recombinant and uninformative counts. Consider whether exclusions or differential survival could bias the result.</p>
+        <h3>Calculate the observed frequency</h3>
+        <p>Eligible offspring = all classified parental offspring + all classified recombinant offspring. Exclude uninformative counts from this denominator.</p>
+        <p><strong>Recombination frequency (%) = recombinant offspring ÷ eligible offspring × 100.</strong> A zero denominator gives an undefined frequency. Explain why no estimate is possible in that case.</p>
+        <div class="scroll" role="region" aria-label="Stage B recombination calculation" tabindex="0">
+          <table>
+            <caption>Stage B recombination calculation</caption>
+            <thead><tr><th scope="col">Record</th><th scope="col">Value</th><th scope="col">Working</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Parental total</th><td></td><td></td></tr>
+              <tr><th scope="row">Recombinant total</th><td></td><td></td></tr>
+              <tr><th scope="row">Uninformative total</th><td></td><td></td></tr>
+              <tr><th scope="row">Eligible offspring</th><td></td><td></td></tr>
+              <tr><th scope="row">Observed frequency (%)</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Enter your recombinant count and numeric percentage to at least one decimal place. Select <strong>Check my calculation</strong>. This checks arithmetic only. Explain your biological assignments separately.</p>
+        <h3>Estimate one genetic interval</h3>
+        <p>For relatively short intervals, the numerical recombination percentage approximates genetic distance in centimorgans (cM). Record a rough estimate where defensible and state the assumption. Otherwise explain why a direct conversion is unsuitable. There is no fixed conversion to DNA base pairs.</p>
+        <div class="scroll" role="region" aria-label="Two-point distance estimate" tabindex="0">
+          <table>
+            <caption>Two-point distance estimate</caption>
+            <thead><tr><th scope="col">Record</th><th scope="col">Estimate</th><th scope="col">Justification</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Marker pair</th><td></td><td></td></tr>
+              <tr><th scope="row">Approximate distance (cM) if suitable</th><td></td><td></td></tr>
+              <tr><th scope="row">Limits on reliability</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Multiple exchanges between the two markers can restore an original pairing, hiding crossovers. A direct percentage conversion can underestimate longer intervals. Two markers cannot reveal the number of exchanges or establish the order of three genes.</p>
+        <p>Under the standard model the underlying recombination fraction cannot exceed 50%. Near 50%, widely separated linked genes can resemble independently assorting genes. A finite sample can exceed 50%. Keep the observed value unchanged. Check sampling variation, scoring and pedigree assumptions. Do not cap, reverse or discard it, or convert it directly into a distance.</p>
+        <h3>Return to the original predictions</h3>
+        <p>Repeat for each predicted phenotype. Use all adults scored for both traits for the full phenotype distribution. If comparing only informative classes, use the eligible total and probabilities conditional on inclusion. Expected count = matching population size × predicted proportion.</p>
+        <div class="scroll" role="region" aria-label="Prediction comparison · one category at a time" tabindex="0">
+          <table>
+            <caption>Prediction comparison · one category at a time</caption>
+            <thead><tr><th scope="col">Record</th><th scope="col">Independent</th><th scope="col">Linked</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Combination</th><td></td><td></td></tr>
+              <tr><th scope="row">Denominator</th><td></td><td></td></tr>
+              <tr><th scope="row">Original prediction</th><td></td><td></td></tr>
+              <tr><th scope="row">Expected count</th><td></td><td></td></tr>
+              <tr><th scope="row">Observed count</th><td></td><td></td></tr>
+              <tr><th scope="row">Observed minus expected</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Assess sample size, classification accuracy, tester assumptions and missing data. An estimate fitted to these observations cannot serve as an independent prediction for the same data.</p>
+        <p class="info"><strong>Reflect</strong> · Which uncertainty would remain even if you scored a much larger sample perfectly?</p>
+      </section>
+      <section id="explanation" class="panel">
+        <div class="category">Section 8 of 9</div>
+        <h2>Scientific Explanation</h2>
+        <p>Answer your research question. In <strong>Data Analysis</strong>, use Interpretation and Overall conclusion. Cite the parental, recombinant and excluded counts, your denominator and observed frequency. Report and justify your approximate distance in cM or explain why the data do not support a reliable conversion.</p>
+        <p>Distinguish the phenotypes you observed from the chromosome behaviour you inferred. Explain how crossing over could generate new combinations. Compare both original models with your results. Defend, revise or reject your hypothesis using evidence, including contradictions and alternative explanations.</p>
+        <p>Discuss sampling uncertainty and experimental limitations separately from simulation assumptions. What can these two markers tell you, and what remains unresolved?</p>
+        <p><strong>An inconclusive result can demonstrate excellent reasoning when you explain what remains uncertain.</strong></p>
+        <h3>Prepare your submission</h3>
+        <p>In <strong>Laboratory Report</strong>, select both vials and their Eye colour / Body colour analyses. Enable <strong>Linkage analysis</strong>. Check the preview for pedigree records, predictions, assignments and your calculation. Submit your question, hypothesis, design, diagrams, original models, evidence tables, distance reasoning and explanation. Attach any missing material separately. Keep JSON backups for restoration only.</p>
+        <p>For submission, check the report PDF and required attachments. CSV is optional for analysis. Submit CSV only if requested. Keep JSON private for recovery.</p>
+        <p class="info"><strong>Reflect</strong> · Which claim in your explanation depends most strongly on your tester assumptions?</p>
+      </section>
+      <section id="extension" class="panel">
+        <div class="category">Section 9 of 9 · Optional</div>
+        <h2>Extension Challenge</h2>
+        <p>Plan an independent repeat using a fresh eligible pair, a larger cohort or comparable class data. Identify the uncertainty you want to reduce. Justify your controls and save written and numerical predictions before collecting new evidence.</p>
+        <p>Compare vial estimates first. If pooling, retain individual records and combine only comparable pedigrees, allele arrangements, cross directions and scoring rules. Divide the summed recombinant counts by the summed eligible counts and express the result as a percentage.</p>
+        <p>This extension is optional. You can demonstrate excellent scientific reasoning through the core investigation alone.</p>
+        <p class="info"><strong>Reflect</strong> · How would you investigate disagreement between two independently obtained estimates?</p>
+      </section>
+      <nav id="steps" aria-label="Move between sections"></nav>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap bar"><strong>SAC Science</strong> St. Andrew’s College · SBI3U Genetics</div></footer>
+</body>
+</html>

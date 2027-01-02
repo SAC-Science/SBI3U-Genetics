@@ -1,0 +1,41 @@
+.notes { display:none }
+aside.panel { position:static }
+.comparison { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem }
+.comparison h3 { grid-column:1/-1; margin-bottom:0 }
+.comparison svg { height:clamp(84px,14vw,166px) }
+.comparison figcaption { font-weight:600; overflow-wrap:anywhere }
+.worksheet { padding-block:1rem }
+.sheet { margin-bottom:1rem }
+.sheet :is(h1,h2) { font-size:1.6rem }
+.writing { border-bottom:1px solid var(--muted); min-height:38mm; padding-top:3mm }
+.short { min-height:18mm }
+.large { min-height:61mm }
+@media(max-width:500px) {
+  #path { grid-template-columns:1fr }
+  .comparison { gap:.3rem }
+  .comparison figcaption { font-size:.8rem }
+}
+@media print {
+  @page {
+    @bottom-center {
+      content:"SAC Science  ·  " counter(page) " / " counter(pages);
+      font:9pt Arial,sans-serif;
+      color:#424850;
+    }
+  }
+  .noPrint { display:none }
+  .notes { display:block }
+  #reading #analyse { break-before:auto }
+  #opportunities,#question,#design,#preliminary,#follow,#defend,#submit,.sheet + .sheet { break-before:page }
+  .comparison { gap:2pt 5mm }
+  .comparison svg { height:87pt }
+  #design,#proposal { font:10pt/1.24 Arial,sans-serif }
+  #proposal .button { display:none }
+  .comparison figcaption { font-size:10pt; margin:0 }
+  .sheet :is(h1,h2) { font-size:16pt }
+  .worksheet { padding:0 }
+  #reading .sheet { margin:0 }
+  .writing { border-color:#555 }
+  #submit label { padding:4pt 0; break-inside:avoid }
+  #submit input { border:1pt solid #111 }
+}
